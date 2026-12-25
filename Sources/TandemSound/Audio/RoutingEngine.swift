@@ -222,11 +222,12 @@ final class RoutingEngine {
     /// The plan has this route (it may still be starting).
     func wants(_ id: String) -> Bool { wanted[id] != nil }
 
-    /// Rebuild everything (buffer size changed, engine restart).
+    /// Builds every route anew: the size of the buffer has changed, or the Mac has slept. What plays goes on until its successor does, so that nothing
+    /// comes out of the Mac in between.
     func rebuildAll() {
-        let specs = Array(wanted.values), p = params
-        stopAll()
-        apply(specs, params: p)
+        starting.values.forEach { $0.cancel() }
+        starting.removeAll()
+        for spec in wanted.values { start(spec) }
     }
 
     func stopAll() {

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.4
+
+I used to leave so abruptly that the whole room got to hear the end of your song. I have worked on my manners.
+
+- **The music stays with you.** Quit me in the middle of a song, and it goes on in your headphones: macOS takes over. Before, it jumped to the speakers, and everybody around learned what you really listen to. With one pair macOS manages alone. For two it still needs me.
+- **Whoever plays is on the list.** An app that began to play sometimes appeared in “Volume of the apps” only after I had been opened again. It turned out that macOS simply never mentions such things. Now I ask better questions.
+- **The battery in the menu bar.** Left, right and the case now stand in the panel too, right under the name. And a closed case no longer disappears. A case at 2% is not a surprise any more. If you like surprises, there is a switch for that.
+
 ## 3.3
 
 For a long time the volume keys of the Mac and I did not listen to each other. We have talked it over. Quietly.

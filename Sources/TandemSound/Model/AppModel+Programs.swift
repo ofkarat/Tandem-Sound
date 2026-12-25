@@ -2,6 +2,31 @@
 
 import Foundation
 
+/// Who stands in the list of volumes: whoever plays, in the order in which they began. Whoever falls silent keeps the place for a while, so neither
+/// a pause nor a message that rings makes the list jump.
+struct HeardPrograms: Equatable {
+    static let patience: TimeInterval = 300
+
+    private struct Entry: Equatable {
+        let key: String
+        var silentSince: Date?
+    }
+
+    private var entries: [Entry] = []
+    var keys: [String] { entries.map(\.key) }
+
+    /// Whoever is not open any more is gone at once. Returns when the next one will have been silent for long enough.
+    @discardableResult
+    mutating func update(playing: [String], open: Set<String>, now: Date) -> Date? {
+        for index in entries.indices {
+            if playing.contains(entries[index].key) { entries[index].silentSince = nil } else if entries[index].silentSince == nil { entries[index].silentSince = now }
+        }
+        entries.removeAll { entry in !open.contains(entry.key) || entry.silentSince.map { now.timeIntervalSince($0) >= Self.patience } == true }
+        entries += playing.filter { !keys.contains($0) }.map { Entry(key: $0) }
+        return entries.compactMap(\.silentSince).min()?.addingTimeInterval(Self.patience)
+    }
+}
+
 /// Which program is heard where, and how loud.
 extension AppModel {
     // MARK: Who hears what
@@ -28,8 +53,24 @@ extension AppModel {
 
     // MARK: Volumes
 
-    /// The programs with a slider: whatever plays, and whatever is open with a volume of its own.
-    var programsWithVolume: [AudioProgram] { programs.filter { $0.isPlaying || settings.programs.volumes[$0.id] != nil } }
+    /// The programs with a slider: whatever plays or did so a moment ago, and whatever is open with a volume of its own. Nobody changes places.
+    var programsWithVolume: [AudioProgram] {
+        let places = Dictionary(uniqueKeysWithValues: zip(heardPrograms.keys, 0...))
+        return programs.enumerated().filter { places[$1.id] != nil || $1.isPlaying || settings.programs.volumes[$1.id] != nil }
+            .sorted { (places[$0.element.id] ?? .max, $0.offset) < (places[$1.element.id] ?? .max, $1.offset) }.map(\.element)
+    }
+
+    func listenToPrograms() {
+        var now = heardPrograms
+        let next = now.update(playing: programs.filter(\.isPlaying).map(\.id), open: Set(programs.map(\.id)), now: Date())
+        if now != heardPrograms { heardPrograms = now }
+        forgetWork?.cancel()
+        forgetWork = next.map { date in
+            let work = DispatchWorkItem { [weak self] in self?.listenToPrograms() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + max(date.timeIntervalSinceNow, 0) + 0.1, execute: work)
+            return work
+        }
+    }
 
     func programVolume(_ key: String) -> Double { settings.programs.volumes[key] ?? 1 }
 

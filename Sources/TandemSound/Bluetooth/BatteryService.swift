@@ -10,8 +10,9 @@ import Foundation
 /// - Bluetooth LE: the standard Battery Service 0x180F (GATT), and the proximity broadcasts of AirPods and
 ///   Beats (10 % steps, charging flags, and whether the case reports at all).
 /// For every part the most recently changed value wins; a 10 % broadcast step does not replace a precise
-/// value that agrees with it. Nothing is guessed: a part that no source reports stays empty, and the case is
-/// shown only while a live source says it reports (lid open, earbud in the case).
+/// value that agrees with it. Nothing is guessed: a part that no source reports stays empty. The case reports
+/// only with its lid open or an earbud in it; closed, it loses next to nothing, so its last value holds, as in
+/// the Bluetooth menu of macOS.
 final class BatteryService: NSObject {
     enum Source: CaseIterable { case ioBluetooth, ioKit, systemProfiler, gatt, broadcast }
     enum Part: CaseIterable { case left, right, caseLevel, single }
@@ -39,6 +40,7 @@ final class BatteryService: NSObject {
     private(set) var merged: [String: BatteryInfo] = [:]
     /// Called on the main queue when a level arrives from an asynchronous source.
     var onChange: (() -> Void)?
+    var clock: () -> Date = Date.init
     /// The last proximity broadcast with a normal signal, by AirPods/Beats model: which headphones are on and nearby.
     private(set) var sightings: [Int: ProximitySighting] = [:]
     /// Called (main queue) for every such broadcast.
@@ -46,8 +48,6 @@ final class BatteryService: NSObject {
 
     private let profiler: SystemProfilerBluetooth
     private var levels: [String: [Part: [Source: Level]]] = [:]
-    /// Last time a live source said the case of the device reports.
-    private var caseSeenAt: [String: Date] = [:]
     private var timer: Timer?
     private var central: CBCentralManager?
     private var gatt: [UUID: (peripheral: CBPeripheral, address: String)] = [:]
@@ -57,7 +57,6 @@ final class BatteryService: NSObject {
     static let pollInterval: TimeInterval = 30
     private static let profilerInterval: TimeInterval = 55
     private static let scanWindow: TimeInterval = 10
-    private static let caseTimeout: TimeInterval = 40
     /// How long a value stays valid after its source last reported it.
     private static func expiry(_ s: Source) -> TimeInterval {
         switch s {
@@ -96,7 +95,7 @@ final class BatteryService: NSObject {
     /// Records one value. `coarse`: 10 % steps (proximity broadcasts).
     func record(_ address: String, _ part: Part, _ value: Int?, charging: Bool? = nil, source: Source, coarse: Bool = false) {
         guard let value, (0...100).contains(value) else { return }
-        let now = Date()
+        let now = clock()
         var parts = levels[address, default: [:]]
         var bySource = parts[part, default: [:]]
         if var l = bySource[source], l.value == value, l.charging == charging || charging == nil {
@@ -107,7 +106,6 @@ final class BatteryService: NSObject {
         }
         parts[part] = bySource
         levels[address] = parts
-        if part == .caseLevel, source == .ioBluetooth || source == .broadcast { caseSeenAt[address] = now }
     }
 
     /// IOBluetooth values, read with the device list.
@@ -122,7 +120,7 @@ final class BatteryService: NSObject {
     /// Recomputes `merged`; true when it changed.
     @discardableResult
     func recompute() -> Bool {
-        let now = Date()
+        let now = clock()
         var out: [String: BatteryInfo] = [:]
         for t in targets {
             guard let parts = levels[t.address] else { continue }
@@ -130,11 +128,7 @@ final class BatteryService: NSObject {
             if let (v, c) = Self.pick(parts[.left], now) { b.left = v; b.leftCharging = c }
             if let (v, c) = Self.pick(parts[.right], now) { b.right = v; b.rightCharging = c }
             if let (v, c) = Self.pick(parts[.single], now) { b.single = v; b.singleCharging = c }
-            if let seen = caseSeenAt[t.address], now.timeIntervalSince(seen) <= Self.caseTimeout,
-               let (v, c) = Self.pick(parts[.caseLevel], now) {
-                b.caseLevel = v
-                b.caseCharging = c
-            }
+            if let (v, c) = Self.pick(parts[.caseLevel], now, holds: true) { b.caseLevel = v; b.caseCharging = c }
             if !b.isEmpty { out[t.address] = b }
         }
         guard out != merged else { return false }
@@ -142,9 +136,10 @@ final class BatteryService: NSObject {
         return true
     }
 
-    private static func pick(_ candidates: [Source: Level]?, _ now: Date) -> (Int, Bool)? {
+    /// "holds": also what was said long ago.
+    private static func pick(_ candidates: [Source: Level]?, _ now: Date, holds: Bool = false) -> (Int, Bool)? {
         guard let candidates else { return nil }
-        let live = candidates.filter { now.timeIntervalSince($0.value.seenAt) <= expiry($0.key) }.map(\.value)
+        let live = candidates.filter { holds || now.timeIntervalSince($0.value.seenAt) <= expiry($0.key) }.map(\.value)
         guard let newest = live.max(by: { $0.changedAt < $1.changedAt }) else { return nil }
         var value = newest.value
         if newest.coarse, let precise = live.filter({ !$0.coarse && agrees($0.value, coarse: newest.value) })
@@ -166,7 +161,6 @@ final class BatteryService: NSObject {
         let now = Set(targets.map(\.address))
         for gone in Set(old.map(\.address)).subtracting(now) {
             levels[gone] = nil
-            caseSeenAt[gone] = nil
             for (id, g) in gatt where g.address == gone {
                 central?.cancelPeripheralConnection(g.peripheral)
                 gatt[id] = nil

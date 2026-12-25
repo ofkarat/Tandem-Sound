@@ -148,7 +148,7 @@ func settingsTests() {
         let s = Settings(defaults: defaults)
         @MainActor func isNeeded() -> Bool { FactoryReset.isNeeded(s, updates, model, opensAtLogin: false) }
         let taste: [@MainActor (Settings) -> Void] = [{ $0.theme = .vinyl }, { $0.followsSystem = true }, { $0.dayTheme = .cinema }, { $0.nightTheme = .dark }, { $0.icon = .vinyl }, { $0.sign = .people }, { $0.panel.theme = "light" }]
-        let looks: [@MainActor (Settings) -> Void] = [{ $0.language = .de }, { $0.closing = .menuBar }, { $0.staysOnTop = true }, { $0.showsInMenuBar = false }, { $0.showsBattery = true }, { $0.panel.showsAbsent = false }, { $0.panel.people = .slim }]
+        let looks: [@MainActor (Settings) -> Void] = [{ $0.language = .de }, { $0.closing = .menuBar }, { $0.staysOnTop = true }, { $0.showsInMenuBar = false }, { $0.showsBattery = true }, { $0.panel.showsAbsent = false }, { $0.panel.showsBattery = false }, { $0.panel.people = .slim }]
         expect(!isNeeded(), "on the first day")
         for (index, change) in taste.enumerated() { change(s); expect(!isNeeded(), "taste \(index)"); s.reset() }
         for (index, change) in looks.enumerated() { change(s); expect(isNeeded(), "change \(index)"); s.reset(); expect(!isNeeded(), "after the reset of change \(index)") }
@@ -184,7 +184,7 @@ func settingsTests() {
     }
     await test("the panel: blocks change places, the last one stays, unknown ones do no harm") {
         var panel = PanelLayout()
-        equal(panel.scheme, .usual); expect(panel.showsAbsent); panel.choose(.quick); equal(panel.shown, [.talk, .people, .everybody]); equal(panel.scheme, .quick); expect(!panel.showsAbsent)
+        equal(panel.scheme, .usual); expect(panel.showsAbsent && panel.showsBattery); panel.choose(.quick); equal(panel.shown, [.talk, .people, .everybody]); equal(panel.scheme, .quick); expect(!panel.showsAbsent)
         panel.move(from: 1, to: 0); equal(panel.shown, [.people, .talk, .everybody]); equal(panel.scheme, nil); panel.move(from: 0, to: 99); equal(panel.shown, [.people, .talk, .everybody])
         for block in [.everybody, .talk, .people] as [PanelBlock] { panel.set(block, false) }
         equal(panel.shown, [.people]); expect(!panel.canTurnOff(.people))
@@ -193,7 +193,9 @@ func settingsTests() {
         equal(Array(other.order.prefix(2)), [.programs, .talk]); equal(other.order.count, PanelBlock.allCases.count); equal(other.on, PanelLayout().on); equal(other.people, .usual); expect(other.hasHeader)
         // Up to version 3.1 there was a block more.
         let old = try JSONDecoder().decode(PanelLayout.self, from: Data(#"{"order":["talk","people","everybody","scenes","sets","programs"],"on":["talk","people","everybody","scenes","sets","programs"],"showsAbsent":true}"#.utf8))
-        equal(old.scheme, .full)
+        equal(old.scheme, .full); expect(old.showsBattery, "new in 3.4")
+        for scheme in PanelLayout.Scheme.allCases { panel.showsBattery = false; panel.choose(scheme); expect(!panel.showsBattery, "it is no part of a scheme") }
+        equal(try JSONDecoder().decode(PanelLayout.self, from: JSONEncoder().encode(panel)), panel)
     }
     await test("a dragged row goes past its neighbours") {
         let rows: [CGFloat] = [50, 50, 80, 50]

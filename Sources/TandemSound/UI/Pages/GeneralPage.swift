@@ -104,7 +104,7 @@ extension CloseAction {
         switch self {
         case .menuBar: return hasIcon ? L("The icon leaves the Dock, the sound goes on. The app waits in the menu bar and is back in a second.") : L("The icon in the menu bar is off, so I stay in the Dock.")
         case .dock: return L("As with most apps: the dot under the icon shows that it is running.")
-        case .quit: return L("Then macOS plays in one pair again, and the sound is back where it was.")
+        case .quit: return L("Then macOS goes on playing by itself, but for one pair only.")
         }
     }
 }

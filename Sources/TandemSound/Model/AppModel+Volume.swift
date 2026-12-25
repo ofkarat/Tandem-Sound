@@ -24,6 +24,22 @@ extension AppSettings {
     /// Above the highest limit nobody would hear a difference.
     func ceiling(among here: [String]) -> Double { here.filter { !hasOwnVolume($0, among: here) }.map(limit).max() ?? sound.boost.maxVolume }
 
+    /// The first moment: macOS has played for somebody already, and they are not to notice who does it from now on. Whoever leaves the output of the Mac
+    /// to macOS has its keys turn the headphones themselves, also when they are silent.
+    mutating func listened(_ address: String, _ now: Loudness, among here: [String]) {
+        devices[address]?.volume = now.volume
+        listenersChanged(from: [], to: here, back: [address])
+        masterMuted = now.isMuted && system.unrouted != .dontTouch
+    }
+
+    /// Who goes on listening when Tandem Sound is gone, out of those who hear something from it. macOS itself plays for one pair only: for somebody who
+    /// hears everything, or else for the first one. Silence stays silence: whoever has fallen asleep over a movie is not to be woken up by the end of it.
+    func heir(among heard: [String]) -> (address: String, isSilent: Bool)? {
+        let listening = heard.filter { devices[$0]?.soundOn == true }
+        guard let address = listening.first(where: { devices[$0]?.source == .allMac }) ?? listening.first ?? heard.first else { return nil }
+        return (address, masterMuted || listening.isEmpty)
+    }
+
     /// The switch changes nothing by itself. Whoever goes back to the others has the volume of the others; with nobody there, they bring theirs.
     mutating func setOwnVolume(_ isOn: Bool, of address: String, among here: [String]) {
         guard var own = devices[address], own.hasOwnVolume != isOn else { return }
@@ -200,9 +216,23 @@ extension AppModel {
         showMacVolume()
     }
 
+    /// Written down all the time: after a crash it is too late to ask. True: their headphones play what macOS will play there.
+    @discardableResult
+    func nameHeir() -> Bool {
+        // Without a volume of its own a pair would be as loud as can be all of a sudden.
+        let heard = activeDevices.filter { $0.hasHardwareVolume && routing.wants($0.address) }
+        guard let heir = settings.heir(among: heard.map(\.address)), let device = heard.first(where: { $0.address == heir.address }), !heir.isSilent || OutputLoudness.canSilence(device.output.id) else {
+            systemGuard?.name(heir: nil)
+            return false
+        }
+        systemGuard?.name(heir: .init(uid: device.output.uid, isSilent: heir.isSilent))
+        return routing.route(heir.address)?.isRunning == true
+    }
+
     /// While somebody listens, the volume of the Mac is that of everybody. It changes hands only when the sound comes out of the headphones already
     /// and goes back before it comes out of the Mac again: nobody around is to notice anything.
     func shareMacVolume() {
+        nameHeir()
         guard isHeard else { return keepMacVolume() }
         if !macVolume.isLent, let own = macVolume.now {
             // What other apps play on the Mac itself does not become louder than it was.

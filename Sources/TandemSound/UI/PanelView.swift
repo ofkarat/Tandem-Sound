@@ -111,7 +111,7 @@ struct PanelView: View {
             if hasAbsent, model.couple.count > 1 || isExample { PanelCard { both(isHere: isExample || here.isSuperset(of: model.couple)) } }
             ForEach(list) { own in
                 PanelCard {
-                    PanelPerson(own: own, style: settings.panel.people, isHere: isExample ? own.soundOn : here.contains(own.address), isPicture: isExample, model: model, bluetooth: bluetooth) {
+                    PanelPerson(own: own, style: settings.panel.people, showsBattery: settings.panel.showsBattery, isHere: isExample ? own.soundOn : here.contains(own.address), isPicture: isExample, model: model, bluetooth: bluetooth) {
                         model.eqTarget = .device(own.address)
                         openWindow(.equalizer)
                     }
@@ -136,11 +136,12 @@ struct PanelView: View {
         }
 
         private var programs: some View {
-            let playing = model.programs.filter(\.isPlaying).prefix(4)
+            // There is room for four: whoever plays goes before whoever has just stopped.
+            let all = model.programsWithVolume, chosen = Set((all.filter(\.isPlaying) + all.filter { !$0.isPlaying }).prefix(4).map(\.id)), list = all.filter { chosen.contains($0.id) }
             return PanelCard(title: L("Volume of the apps")) {
                 VStack(spacing: 4) {
-                    if playing.isEmpty { Text(verbatim: L("Nothing is playing")).font(.system(size: 12.5)).foregroundStyle(palette.secondary.color).frame(maxWidth: .infinity, minHeight: Metrics.panelButton, alignment: .leading) }
-                    ForEach(playing) { program in
+                    if list.isEmpty { Text(verbatim: L("Nothing is playing")).font(.system(size: 12.5)).foregroundStyle(palette.secondary.color).frame(maxWidth: .infinity, minHeight: Metrics.panelButton, alignment: .leading) }
+                    ForEach(list) { program in
                         HStack(spacing: Metrics.gap) {
                             ProgramIcon(image: model.programImage(program.id), side: 20).help(program.name)
                             ProgramVolume(program: program, model: model)
@@ -157,6 +158,7 @@ struct PanelView: View {
 private struct PanelPerson: View {
     let own: DeviceSettings
     let style: PanelLayout.PeopleStyle
+    let showsBattery: Bool
     let isHere: Bool
     let isPicture: Bool
     @ObservedObject var model: AppModel
@@ -164,12 +166,19 @@ private struct PanelPerson: View {
     let openEqualizer: () -> Void
     @Environment(\.palette) private var palette
 
+    /// Earbuds with a case, or a pair with one battery.
+    private static func example(_ own: DeviceSettings) -> BatteryInfo { own.hasOwnVolume ? BatteryInfo(single: 45) : BatteryInfo(left: 85, right: 80, caseLevel: 60) }
+
     var body: some View {
         let tone = palette.person(own.color)
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 8) {
                 Image(systemName: own.symbol).symbolRenderingMode(.hierarchical).font(.system(size: 13, weight: .medium)).foregroundStyle(tone.color).frame(width: Metrics.mark).accessibilityHidden(true)
-                Text(verbatim: own.displayName).font(.system(size: 13, weight: .medium)).lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(verbatim: own.displayName).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                    if isHere, showsBattery { PersonState(address: own.address, example: isPicture ? Self.example(own) : nil, model: model, bluetooth: bluetooth) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 if !isHere {
                     let isReady = !bluetooth.pending.contains(own.address) && bluetooth.device(own.address)?.isConnected != true
                     PushButton(push: Push(title: L("Connect"), isReady: isPicture || isReady) { model.setConnected(own.address, true) }, height: Metrics.panelButton).frame(width: Metrics.panelConnect)

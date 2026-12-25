@@ -16,10 +16,18 @@ struct SessionJournal: Codable {
     var setSystemOutputUID: String?
     /// The output whose volume is lent to the headphones, and how loud it was itself.
     var lent: Lent?
+    /// The headphones that go on playing without Tandem Sound. Nil: nobody hears anything from it.
+    var heir: Heir?
 
     struct Lent: Codable {
         let uid: String
         let own: Loudness
+    }
+
+    struct Heir: Codable, Equatable {
+        let uid: String
+        /// It is silent there just now, and so it stays.
+        let isSilent: Bool
     }
 
     static var url: URL {
@@ -35,6 +43,27 @@ struct SessionJournal: Codable {
 
     func save() {
         if let d = try? JSONEncoder().encode(self) { try? d.write(to: SessionJournal.url, options: .atomic) }
+    }
+
+    /// What was heard in the headphones stays there: from now on macOS plays in them itself, and nothing comes out of the Mac. Every player follows
+    /// to the new output in its own time, a few tenths of a second. "isHeld": until then Tandem Sound keeps from the Mac what they play. After a crash
+    /// the Mac is silent instead. "atLeast": so long some of them may still be on their way to the output before.
+    @discardableResult
+    mutating func handOver(isHeld: Bool, atLeast: TimeInterval = 0) -> Bool {
+        let selector = kAudioHardwarePropertyDefaultOutputDevice
+        guard let heir, let new = CA.deviceID(forUID: heir.uid), let old = CA.defaultDevice(selector) else { return false }
+        if heir.isSilent { OutputLoudness.setSilence(new, true) }
+        guard old != new else { return false }
+        let isSilenced = OutputLoudness.isSilenced(old)
+        if !isHeld { OutputLoudness.setSilence(old, true) }
+        defer { if !isHeld { OutputLoudness.setSilence(old, isSilenced) } }
+        guard CA.setDefaultDevice(selector, new) == noErr else { return false }
+        // The alert sounds had gone along with the output before, so they do it again.
+        if setSystemOutputUID != nil { CA.setDefaultDevice(kAudioHardwarePropertyDefaultSystemOutputDevice, new) }
+        (setOutputUID, setSystemOutputUID) = (nil, nil)
+        let start = Date()
+        while case let time = Date().timeIntervalSince(start), time < atLeast || time < 1.5 && CA.isPlayed(old) { usleep(10_000) }
+        return true
     }
 
     /// Restores what was changed. Only touches a default device if it is still the one we set.
@@ -54,7 +83,8 @@ struct SessionJournal: Codable {
 
     func restoreVolume(log: Bool) {
         guard let lent, let device = CA.deviceID(forUID: lent.uid) else { return }
-        OutputLoudness.write(device, lent.own)
+        // Whoever has silenced the Mac meanwhile finds it silent.
+        OutputLoudness.write(device, Loudness(volume: lent.own.volume, isMuted: lent.own.isMuted || OutputLoudness.isSilenced(device)))
         if log { journal(.info, J("The volume of the Mac is as before (%@)", CA.string(device, CA.address(kAudioObjectPropertyName)) ?? lent.uid)) }
     }
 }
@@ -63,6 +93,8 @@ struct SessionJournal: Codable {
 final class SystemAudioGuard {
     private(set) var session: SessionJournal
     private var watchdog: Process?
+    /// When the output of the Mac was changed here for the last time.
+    private var movedAt = Date.distantPast
 
     init() {
         // A previous session that did not end cleanly (and whose watchdog did not run): restore first.
@@ -109,6 +141,7 @@ final class SystemAudioGuard {
         guard SystemAudioGuard.uid(kAudioHardwarePropertyDefaultOutputDevice) != device.uid else { return }
         let st = CA.setDefaultDevice(kAudioHardwarePropertyDefaultOutputDevice, device.id)
         if st == noErr {
+            movedAt = Date()
             session.setOutputUID = device.uid
             session.save()
             journal(.info, J("System output set to %@", device.name))
@@ -148,6 +181,13 @@ final class SystemAudioGuard {
         session.save()
     }
 
+    /// Who listens now and goes on listening when Tandem Sound is gone.
+    func name(heir: SessionJournal.Heir?) {
+        guard session.heir != heir else { return }
+        session.heir = heir
+        session.save()
+    }
+
     /// Puts back what this session changed (only where the user didn't change it since).
     func restoreSystemOutput() {
         var j = session
@@ -165,12 +205,17 @@ final class SystemAudioGuard {
         session.save()
     }
 
-    func restoreAll() {
+    /// The app quits. "isHeld": the headphones play on until all of this is done, so nobody hears how the Mac changes its output.
+    func restoreAll(isHeld: Bool) {
+        if session.handOver(isHeld: isHeld, atLeast: 0.5 - Date().timeIntervalSince(movedAt)), let heir = session.heir, let device = CA.deviceID(forUID: heir.uid) {
+            journal(.info, J("The sound stays in %@: macOS plays there itself now", CA.string(device, CA.address(kAudioObjectPropertyName)) ?? heir.uid))
+        }
         session.restore(log: true)
         session.setOutputUID = nil
         session.setInputUID = nil
         session.setSystemOutputUID = nil
         session.lent = nil
+        session.heir = nil
         session.clean = true
         session.save()
     }
@@ -203,10 +248,11 @@ enum Watchdog {
         } else {
             while kill(parent, 0) == 0 { sleep(1) }
         }
-        // The sound comes out of the Mac again at once: its volume goes first.
-        if let j = SessionJournal.load(), j.pid == parent, !j.clean { j.restoreVolume(log: false) }
-        usleep(200_000)
+        // The sound comes out of the Mac again at once: first of all it goes back into the headphones, and the Mac gets its volume.
         if var j = SessionJournal.load(), j.pid == parent, !j.clean {
+            j.handOver(isHeld: false)
+            j.restoreVolume(log: false)
+            usleep(200_000)
             j.restore(log: false)
             j.clean = true
             j.save()

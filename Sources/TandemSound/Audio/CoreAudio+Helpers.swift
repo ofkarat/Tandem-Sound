@@ -135,6 +135,15 @@ enum CA {
         setUInt32(system, address(selector), device)
     }
 
+    /// Another process than this one plays on the device.
+    static func isPlayed(_ device: AudioObjectID) -> Bool {
+        let own = getpid()
+        return objectIDs(system, address(kAudioHardwarePropertyProcessObjectList)).contains { process in
+            uint32(process, address(kAudioProcessPropertyIsRunningOutput)) == 1 && objectIDs(process, address(kAudioProcessPropertyDevices, kAudioObjectPropertyScopeOutput)).contains(device)
+                && int32(process, address(kAudioProcessPropertyPID)) != own
+        }
+    }
+
     static func channelCount(_ device: AudioObjectID, scope: AudioObjectPropertyScope) -> Int {
         var a = address(kAudioDevicePropertyStreamConfiguration, scope)
         var size: UInt32 = 0
@@ -165,12 +174,14 @@ final class CAListenerBag {
     }
     private var entries: [Entry] = []
 
-    func add(_ object: AudioObjectID, _ address: AudioObjectPropertyAddress, _ handler: @escaping () -> Void) {
+    /// False: the object does not tell about this.
+    @discardableResult
+    func add(_ object: AudioObjectID, _ address: AudioObjectPropertyAddress, _ handler: @escaping () -> Void) -> Bool {
         var a = address
         let block: AudioObjectPropertyListenerBlock = { _, _ in handler() }
-        if AudioObjectAddPropertyListenerBlock(object, &a, DispatchQueue.main, block) == noErr {
-            entries.append(Entry(object: object, address: address, block: block))
-        }
+        guard AudioObjectAddPropertyListenerBlock(object, &a, DispatchQueue.main, block) == noErr else { return false }
+        entries.append(Entry(object: object, address: address, block: block))
+        return true
     }
 
     func removeAll() {

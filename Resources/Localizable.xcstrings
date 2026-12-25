@@ -7351,6 +7351,251 @@
         }
       }
     },
+    "Battery": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البطارية"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Батерия"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterie"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterie"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μπαταρία"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batería"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batería"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aku"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akku"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterie"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סוללה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बैटरी"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterija"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Töltöttség"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterai"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteria"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バッテリー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "배터리"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterija"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Akumulators"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateri"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batterij"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterie"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заряд"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batéria"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baterija"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batteri"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แบตเตอรี่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pil"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заряд"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mức pin"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量"
+          }
+        }
+      }
+    },
     "Battery next to it": {
       "extractionState": "manual",
       "localizations": {
@@ -31357,6 +31602,251 @@
           "stringUnit": {
             "state": "translated",
             "value": "左還是右"
+          }
+        }
+      }
+    },
+    "Left, right and the case": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليسرى واليمنى والعلبة"
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лява, дясна и кутията"
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerre, dret i estoig"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Levé, pravé a pouzdro"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venstre, højre og etuiet"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links, rechts und das Case"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Αριστερό, δεξί και θήκη"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left, right and the case"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierdo, derecho y estuche"
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierdo, derecho y estuche"
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vasak, parem ja karp"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vasen, oikea ja kotelo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gauche, droit et boîtier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שמאל, ימין והנרתיק"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "बायाँ, दायाँ और केस"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lijeva, desna i kutija"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bal, jobb és a tok"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiri, kanan, dan casing"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinistro, destro e custodia"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左、右、ケース"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "왼쪽, 오른쪽, 케이스"
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kairė, dešinė ir dėklas"
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kreisā, labā un futrālis"
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiri, kanan dan bekas"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venstre, høyre og etuiet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Links, rechts en de case"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lewa, prawa i etui"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerdo, direito e estojo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquerdo, direito e caixa"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stânga, dreapta și carcasa"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Левый, правый и кейс"
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ľavé, pravé a puzdro"
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leva, desna in etui"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vänster, höger och etuiet"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ้าย ขวา และเคส"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sol, sağ ve kutu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Лівий, правий і кейс"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bên trái, bên phải và hộp"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左、右和充电盒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左、右和充電盒"
           }
         }
       }
@@ -67866,247 +68356,247 @@
         }
       }
     },
-    "Then macOS plays in one pair again, and the sound is back where it was.": {
+    "Then macOS goes on playing by itself, but for one pair only.": {
       "extractionState": "manual",
       "localizations": {
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "عندها يعود macOS إلى التشغيل في زوج واحد ويعود الصوت إلى مكانه."
+            "value": "عندها يواصل macOS التشغيل بنفسه، ولكن في زوج واحد فقط."
           }
         },
         "bg": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тогава macOS пак звучи само в един чифт, а звукът се връща там, където беше."
+            "value": "Тогава macOS продължава сам, но само в един чифт."
           }
         },
         "ca": {
           "stringUnit": {
             "state": "translated",
-            "value": "Llavors macOS torna a sonar en un sol parell i el so torna on era."
+            "value": "Llavors continua sonant el mateix macOS, però en un sol parell."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pak macOS zase hraje jen v jednom páru a zvuk se vrátí tam, kde byl."
+            "value": "Pak dál hraje samotný macOS, ale jen v jednom páru."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Så spiller macOS igen i ét par, og lyden er tilbage, hvor den var."
+            "value": "Så spiller macOS selv videre, men kun i ét par."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dann spielt macOS wieder nur in einem Paar, und der Ton ist wieder da, wo er war."
+            "value": "Dann spielt macOS selbst weiter, aber nur in einem Paar."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Τότε το macOS παίζει πάλι σε ένα ζευγάρι και ο ήχος επιστρέφει εκεί που ήταν."
+            "value": "Τότε συνεχίζει μόνο του το macOS, αλλά σε ένα μόνο ζευγάρι."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Then macOS plays in one pair again, and the sound is back where it was."
+            "value": "Then macOS goes on playing by itself, but for one pair only."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entonces macOS vuelve a sonar en un solo par y el sonido regresa a donde estaba."
+            "value": "Entonces sigue sonando el propio macOS, pero en un solo par."
           }
         },
         "es-419": {
           "stringUnit": {
             "state": "translated",
-            "value": "Entonces macOS vuelve a sonar en un solo par y el sonido regresa a donde estaba."
+            "value": "Entonces sigue sonando el propio macOS, pero en un solo par."
           }
         },
         "et": {
           "stringUnit": {
             "state": "translated",
-            "value": "Siis mängib macOS jälle ühes paaris ja heli on tagasi seal, kus ta oli."
+            "value": "Siis mängib macOS ise edasi, aga ainult ühes paaris."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silloin macOS soittaa taas vain yhteen pariin ja ääni palaa entiseen paikkaansa."
+            "value": "Silloin macOS jatkaa itse, mutta vain yhteen pariin."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "macOS joue alors de nouveau dans une seule paire, et le son retourne là où il était."
+            "value": "macOS continue alors tout seul, mais dans une seule paire."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אז macOS שוב מנגן בזוג אחד, והצליל חוזר למקום שבו היה."
+            "value": "אז macOS ממשיך לנגן בעצמו, אבל רק בזוג אחד."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फिर macOS दोबारा एक ही जोड़ी में बजाएगा और आवाज़ वहीं लौट आएगी जहाँ थी।"
+            "value": "फिर macOS ख़ुद बजाता रहेगा, लेकिन सिर्फ़ एक जोड़ी में।"
           }
         },
         "hr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tada macOS opet svira samo u jednom paru, a zvuk se vraća tamo gdje je bio."
+            "value": "Tada dalje svira sam macOS, ali samo u jednom paru."
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ekkor a macOS ismét csak egy párban szól, és a hang visszakerül oda, ahol volt."
+            "value": "Ekkor maga a macOS szól tovább, de csak egy párban."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lalu macOS kembali memutar di satu pasang, dan suara kembali ke tempat semula."
+            "value": "Lalu macOS sendiri yang melanjutkan, tetapi hanya di satu pasang."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allora macOS suona di nuovo in un solo paio, e l’audio torna dov’era."
+            "value": "Allora continua macOS da solo, ma in un solo paio."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "するとmacOSはまた1組だけで鳴らし、音は元の場所に戻ります。"
+            "value": "その場合はmacOSが自分で続きを鳴らします。ただし1組だけです。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "그러면 macOS는 다시 한 쌍으로만 재생하고, 소리는 원래 자리로 돌아갑니다."
+            "value": "그러면 macOS가 직접 이어서 재생하지만, 한 쌍으로만 들립니다."
           }
         },
         "lt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tada „macOS“ vėl gros vienoje poroje, o garsas grįš ten, kur buvo."
+            "value": "Tada toliau groja pati „macOS“, bet tik vienoje poroje."
           }
         },
         "lv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tad macOS atkal atskaņos vienā pārī un skaņa atgriezīsies, kur bija."
+            "value": "Tad tālāk atskaņo pati macOS, bet tikai vienā pārī."
           }
         },
         "ms": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kemudian macOS bermain semula pada satu pasang, dan bunyi kembali ke tempat asalnya."
+            "value": "Kemudian macOS sendiri menyambungnya, tetapi pada satu pasang sahaja."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Da spiller macOS i ett par igjen, og lyden er tilbake der den var."
+            "value": "Da spiller macOS videre på egen hånd, men bare i ett par."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dan speelt macOS weer in één paar en gaat het geluid terug naar waar het was."
+            "value": "Dan speelt macOS zelf verder, maar in één paar."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wtedy macOS znów gra tylko w jednej parze, a dźwięk wraca tam, gdzie był."
+            "value": "Wtedy dalej gra sam macOS, ale tylko w jednej parze."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aí o macOS volta a tocar em um par só, e o som volta para onde estava."
+            "value": "Aí o próprio macOS continua tocando, mas em um par só."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Então o macOS volta a tocar num só par e o som regressa onde estava."
+            "value": "Então o próprio macOS continua a tocar, mas num só par."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Atunci macOS redă din nou într-o singură pereche, iar sunetul revine unde era."
+            "value": "Atunci macOS redă singur mai departe, dar într-o singură pereche."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тогда macOS снова играет только в одну пару, а звук возвращается туда, где был."
+            "value": "Тогда дальше играет сама macOS, но только в одну пару."
           }
         },
         "sk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potom macOS zase hrá len v jednom páre a zvuk sa vráti tam, kde bol."
+            "value": "Potom ďalej hrá samotný macOS, ale len v jednom páre."
           }
         },
         "sl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Potem macOS spet igra v enem paru, zvok pa je nazaj tam, kjer je bil."
+            "value": "Potem igra naprej macOS sam, a le v enem paru."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Då spelar macOS i ett par igen och ljudet är tillbaka där det var."
+            "value": "Då spelar macOS vidare på egen hand, men bara i ett par."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แล้ว macOS จะเล่นในคู่เดียวอีกครั้ง และเสียงกลับไปที่เดิม"
+            "value": "แล้ว macOS จะเล่นต่อเอง แต่ได้แค่คู่เดียว"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "O zaman macOS yine tek çiftte çalar, ses de eski yerine döner."
+            "value": "O zaman macOS kendi başına çalmayı sürdürür, ama tek çiftte."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Тоді macOS знову грає лише в одну пару, а звук повертається туди, де був."
+            "value": "Тоді далі грає сама macOS, але тільки в одну пару."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Khi đó macOS lại phát trong một tai nghe và âm thanh trở về chỗ cũ."
+            "value": "Khi đó chính macOS phát tiếp, nhưng chỉ trong một tai nghe."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这样macOS又只在一副耳机中播放，声音回到原处。"
+            "value": "这样就由macOS自己继续播放，但只在一副耳机中。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "這樣macOS又只在一副耳機中播放，聲音回到原處。"
+            "value": "這樣就由macOS自己繼續播放，但只在一副耳機中。"
           }
         }
       }

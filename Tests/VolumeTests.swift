@@ -179,6 +179,25 @@ func volumeTests() {
         // After a short loss nothing begins anew.
         s.devices["b"]?.volume = 0.1; s.listenersChanged(from: ["a", "b"], to: ["a"]); s.listenersChanged(from: ["a"], to: ["a", "b"], back: ["b"]); equal(["a", "b"].map { s.volume($0, among: ["a", "b"]) }, [0.6, 0.1])
     }
+    check("the app opens in the middle of a song: it is as loud as before, and silence stays silence") {
+        var s = several(["a": 0.9, "b": 0.8], everybody: 0.6)
+        s.devices["a"]?.startVolume = 0.3
+        s.masterMuted = true
+        for (isMuted, unrouted, isSilent) in [(false, .builtInSpeakers, false), (true, .builtInSpeakers, true), (true, .silence, true), (true, .dontTouch, false)] as [(Bool, UnroutedMode, Bool)] {
+            var now = s
+            now.system.unrouted = unrouted
+            now.listened("a", .init(volume: 0.45, isMuted: isMuted), among: ["a"]); equal(now.volume("a", among: ["a"]), 0.45); equal(now.masterMuted, isSilent)
+        }
+        s.listened("a", .init(volume: 0.45), among: ["a", "b"]); equal(["a", "b"].map { s.volume($0, among: ["a", "b"]) }, [0.45, 0.45], "for the other one it is not louder either")
+    }
+    check("the app quits: one pair goes on, and nobody is woken up") {
+        var s = several(["a": 0.5, "b": 0.5, "c": 0.5])
+        s.devices["a"]?.source = .apps(["x"])
+        func heir(_ heard: String...) -> [String] { s.heir(among: heard).map { [$0.address, $0.isSilent ? "silent" : "aloud"] } ?? [] }
+        equal(heir(), [], "nobody hears anything"); equal(heir("a"), ["a", "aloud"]); equal(heir("a", "b", "c"), ["b", "aloud"], "whoever hears everything goes first")
+        s.devices["b"]?.soundOn = false; equal(heir("a", "b", "c"), ["c", "aloud"]); equal(heir("a", "b"), ["a", "aloud"]); equal(heir("b"), ["b", "silent"], "the movie has put them to sleep")
+        s.masterMuted = true; equal(heir("a", "b", "c"), ["c", "silent"])
+    }
     check("the limit of a pair is its own; the others may be louder") {
         var s = several(["a": 0.5, "b": 0.5], everybody: 0.9)
         s.devices["a"]?.maxVolume = 0.6
@@ -195,6 +214,18 @@ func volumeTests() {
             turn(model)
             expect(abs(model.everybody.volume - volume) < 1e-9 && model.everybody.isMuted == isMuted, "\(volume): \(model.everybody)")
         }
+    }
+    check("the list of the apps: whoever begins to play comes last, a pause or a ring moves nothing, whoever quits is gone") {
+        let clock = FakeClock(), open: Set = ["music", "mail", "movie"]
+        var list = HeardPrograms()
+        @discardableResult func look(_ playing: String..., open here: Set<String>? = nil) -> TimeInterval? { list.update(playing: playing, open: here ?? open, now: clock.now)?.timeIntervalSince(clock.now) }
+        equal(look(), nil); equal(list.keys, []); equal(look("music"), nil); equal(list.keys, ["music"])
+        // A message rings in the middle of a song, and then the song pauses.
+        clock.run(60); look("mail", "music"); equal(list.keys, ["music", "mail"]); clock.run(1); equal(look("music"), 300)
+        clock.run(30); equal(look(), 270); equal(list.keys, ["music", "mail"]); clock.run(200); equal(look("music"), 70, "it goes on where it was"); equal(list.keys, ["music", "mail"])
+        clock.run(70); equal(look("music"), nil); equal(list.keys, ["music"], "the message is long forgotten")
+        look("movie", "music"); equal(list.keys, ["music", "movie"]); look("movie", open: ["movie", "mail"]); equal(list.keys, ["movie"])
+        clock.run(3600); equal(look(), 300, "an hour of playing is no hour of silence"); clock.run(299); look(); equal(list.keys, ["movie"]); clock.run(1); look(); equal(list.keys, [])
     }
     check("whatever others do, nobody hears a difference in their own ears") {
         let all = ["a", "b", "c", "d"]

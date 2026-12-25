@@ -1857,6 +1857,35 @@
         }
       }
     },
+    "The sound stays in %@: macOS plays there itself now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sound stays in %@: macOS plays there itself now"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El sonido se queda en %@: ahora suena allí el propio macOS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук остаётся в %@: дальше играет сама macOS"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звук лишається в %@: далі грає сама macOS"
+          }
+        }
+      }
+    },
     "The volume of the Mac is as before (%@)": {
       "extractionState": "manual",
       "localizations": {

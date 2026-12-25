@@ -18,7 +18,7 @@ Tandem Sound has no accounts, ads, analytics or tracking. It connects to the int
 
 - **System audio recording.** macOS asks for this permission before an app may receive the sound of other apps. Tandem Sound passes the sound on to the headphones and speakers you choose, as it plays. Nothing is recorded, stored or sent.
 - **Bluetooth.** To see, connect and disconnect your headphones and speakers and to read their battery level.
-- **The sound output of the Mac.** While headphones are connected, Tandem Sound keeps macOS from switching to them by itself. When it quits, everything goes back to where it was, also after a crash.
+- **The sound output of the Mac.** While headphones are connected, Tandem Sound keeps macOS from switching to them by itself. When it quits, it lets macOS do so: the music stays in the headphones of whoever was listening. If nobody was, everything goes back to where it was. The same happens after a crash.
 - **The volume of the Mac.** While somebody listens with headphones, the volume of the Mac is theirs, so that its keys and its menu bar work. Afterwards the Mac is as loud as it was before, also after a crash. No keys are read for this.
 
 ## Materials by others

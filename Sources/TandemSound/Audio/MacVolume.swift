@@ -151,13 +151,17 @@ enum OutputLoudness {
 
     static func read(_ device: AudioObjectID) -> Loudness? {
         guard let volume = (CA.isSettable(device, slider) ? CA.float32(device, slider) : nil) ?? DeviceVolume.get(device) else { return nil }
-        return Loudness(volume: Double(volume), isMuted: CA.uint32(device, silence) == 1)
+        return Loudness(volume: Double(volume), isMuted: isSilenced(device))
     }
 
     static func write(_ device: AudioObjectID, _ new: Loudness) {
         if CA.isSettable(device, slider) { CA.setFloat32(device, slider, Float(new.volume)) } else { DeviceVolume.set(device, Float(new.volume)) }
-        if CA.isSettable(device, silence), CA.uint32(device, silence) != (new.isMuted ? 1 : 0) { CA.setUInt32(device, silence, new.isMuted ? 1 : 0) }
+        setSilence(device, new.isMuted)
     }
+
+    static func canSilence(_ device: AudioObjectID) -> Bool { CA.isSettable(device, silence) }
+    static func isSilenced(_ device: AudioObjectID) -> Bool { CA.uint32(device, silence) == 1 }
+    static func setSilence(_ device: AudioObjectID, _ isOn: Bool) { if canSilence(device), isSilenced(device) != isOn { CA.setUInt32(device, silence, isOn ? 1 : 0) } }
 
     /// Whatever may change.
     static func addresses(_ device: AudioObjectID) -> [AudioObjectPropertyAddress] { [slider, silence].filter { CA.has(device, $0) } + DeviceVolume.addresses(device) }

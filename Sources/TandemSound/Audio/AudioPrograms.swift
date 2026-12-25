@@ -114,13 +114,12 @@ final class AudioProgramMonitor {
     private let listListener = CAListenerBag()
     private let processListeners = CAListenerBag()
     private var watched: Set<AudioObjectID> = []
+    private var isReloadDue = false
     private var lastPlayed: [String: Date] = [:]
 
     init() {
-        listListener.add(CA.system, CA.address(kAudioHardwarePropertyProcessObjectList)) { [weak self] in
-            self?.reload(structural: true)
-        }
-        reload(structural: true)
+        listListener.add(CA.system, CA.address(kAudioHardwarePropertyProcessObjectList)) { [weak self] in self?.reloadSoon() }
+        reload()
     }
 
     func ownObject() -> AudioObjectID {
@@ -132,8 +131,20 @@ final class AudioProgramMonitor {
         return obj
     }
 
-    func reload(structural: Bool) {
+    /// The same news often comes with several signs at once: to look once is enough.
+    private func reloadSoon() {
+        guard !isReloadDue else { return }
+        isReloadDue = true
+        DispatchQueue.main.async { [weak self] in
+            self?.isReloadDue = false
+            self?.reload()
+        }
+    }
+
+    func reload() {
         let ids = CA.objectIDs(CA.system, CA.address(kAudioHardwarePropertyProcessObjectList))
+        // Listened to first and looked at afterwards: a player often begins in the very moment it appears, and nobody would say so again.
+        watch(Set(ids))
         if ownProcessObject == kAudioObjectUnknown { ownProcessObject = ownObject() }
         let me = getpid()
         var list: [AudioProcessInfo] = []
@@ -151,20 +162,20 @@ final class AudioProgramMonitor {
         alertSoundProcesses = list.filter { ($0.bundleID ?? "").contains("systemsoundserver") || ProcessResolver.executablePath($0.pid)?.hasSuffix("/systemsoundserverd") == true }.map(\.objectID)
         ProcessResolver.pruneCache(alive: Set(list.map(\.pid)))
         regroup()
-        if changedStructure || structural { watchRunningState() }
         if changedStructure { onChange?() }
         if changedPlaying { onPlayingChange?() }
     }
 
-    private func watchRunningState() {
-        let ids = Set(processes.map(\.objectID))
+    /// macOS never says that "is running output" has changed. It says so about the outputs a process plays on, and about its running at all.
+    private static let signs = [CA.address(kAudioProcessPropertyDevices, kAudioObjectPropertyScopeOutput), CA.address(kAudioProcessPropertyIsRunning)]
+
+    /// Whoever cannot be listened to yet is asked again the next time.
+    private func watch(_ ids: Set<AudioObjectID>) {
         for gone in watched.subtracting(ids) { processListeners.remove(object: gone) }
+        watched.formIntersection(ids)
         for new in ids.subtracting(watched) {
-            processListeners.add(new, CA.address(kAudioProcessPropertyIsRunningOutput)) { [weak self] in
-                self?.reload(structural: false)
-            }
+            if Self.signs.allSatisfy({ processListeners.add(new, $0) { [weak self] in self?.reloadSoon() } }) { watched.insert(new) } else { processListeners.remove(object: new) }
         }
-        watched = ids
     }
 
     private func regroup() {

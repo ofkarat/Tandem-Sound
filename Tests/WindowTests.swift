@@ -13,7 +13,7 @@ import SwiftUI
         let defaults = UserDefaults(suiteName: Self.name)!
         defaults.removePersistentDomain(forName: Self.name)
         settings = Settings(defaults: defaults)
-        window = WindowFactory.main(MainView(settings: settings, navigation: navigation, updates: UpdateController(defaults: defaults, current: Version("3.3")!, installer: nil), model: .shared, notices: Notices()))
+        window = WindowFactory.main(MainView(settings: settings, navigation: navigation, updates: UpdateController(defaults: defaults, current: Version("3.4")!, installer: nil), model: .shared, notices: Notices()))
         window.alphaValue = 0.01
         window.ignoresMouseEvents = true
     }

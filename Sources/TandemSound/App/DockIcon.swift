@@ -6,7 +6,7 @@ import AppKit
 /// the small plug-in inside the app does it (PlugIns/DockTile).
 @MainActor
 enum DockIcon {
-    private static let changed = Notification.Name("com.ofkarat.tandemsound.icon")
+    static let changed = Notification.Name("com.ofkarat.tandemsound.icon")
 
     /// With a window the app is in the Dock like any other. Without one the menu bar is enough, unless the user wants the icon
     /// to stay. Somebody who has hidden the sign in the menu bar as well would have no way back.

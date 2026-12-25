@@ -55,7 +55,7 @@ A free macOS app for two people and one Mac. Connect two pairs of AirPods or any
 
 ## The menu bar, put together by you
 
-The panel in the menu bar consists of blocks: the talk, everybody's headphones, the volume for all, the evening, the apps. All headphones stand in one list: connect one pair or both, and give a volume of its own to whoever wants it quieter. Take a ready-made layout or switch on what you need and drag the blocks into your own order. The picture next to it changes at once.
+The panel in the menu bar consists of blocks: the talk, everybody's headphones, the volume for all, the evening, the apps. All headphones stand in one list: connect one pair or both, see the battery of the earbuds and of the case, and give a volume of its own to whoever wants it quieter. Take a ready-made layout or switch on what you need and drag the blocks into your own order. The picture next to it changes at once.
 
 <p align="center">
   <img src="docs/images/menu.png" alt="Putting together the menu bar panel of Tandem Sound from blocks" width="82%">
@@ -69,11 +69,11 @@ Duet, Light, Dark, Movie Theater with a velvet curtain, and Vinyl: take one them
 
 ## And also
 
-- You decide what the red button does: the app stays in the Dock, goes up into the menu bar and leaves the Dock, or quits. In the first two cases the sound goes on.
+- You decide what the red button does: the app stays in the Dock, goes up into the menu bar and leaves the Dock, or quits. In the first two cases the sound goes on for everybody. When the app quits, the music stays in the headphones as well: macOS goes on playing there by itself, but for one pair only.
 - Can open together with the Mac. It does so only when you turn it on.
 - One red button brings all settings back to how they were on the first day. It asks first, and it only works when something has been changed.
 - After the Mac has slept, everything plays as before.
-- Your headphones keep the name you gave them and have the same icon as in the Bluetooth menu of the Mac. Every card shows the battery of the earbuds and of the case.
+- Your headphones keep the name you gave them and have the same icon as in the Bluetooth menu of the Mac. The battery of the earbuds and of the case is on every card and in the menu bar.
 - Mono for those who share one pair, balance, a volume limit for children.
 - ⌃⌥⌘T is "Let's talk", ⌃⌥⌘M mutes everybody, ⌃⌥⌘C connects both pairs, ⌃⌥⌘↑ and ⌃⌥⌘↓ change the volume. Choose another beginning or other keys, and one button puts them all back.
 - 40 languages. The app speaks the language of your Mac, or any other you choose.
@@ -172,17 +172,17 @@ Found a bug or have an idea? Open an [issue](../../issues) or write to me on [Te
 
 ## Строка меню: собери окошко сам
 
-Окошко в строке меню состоит из блоков: разговор, наушники каждого, громкость для всех, вечер, программы. Все наушники стоят одним списком: подключаешь одну пару или обе, а кому нужно потише, тому даёшь свою громкость. Возьми готовую схему или включи нужное и перетащи блоки в свой порядок. Рисунок рядом меняется сразу.
+Окошко в строке меню состоит из блоков: разговор, наушники каждого, громкость для всех, вечер, программы. Все наушники стоят одним списком: подключаешь одну пару или обе, видишь заряд наушников и кейса, а кому нужно потише, тому даёшь свою громкость. Возьми готовую схему или включи нужное и перетащи блоки в свой порядок. Рисунок рядом меняется сразу.
 
 Пять тем: «Дуэт», «Светлая», «Тёмная», «Кинозал» с бархатным занавесом и «Винил». Можно выбрать одну на день и другую на ночь. К каждой есть свой значок программы.
 
 ## А ещё
 
-- Ты решаешь, что делает красная кнопка: программа остаётся в Dock, уходит в строку меню и не занимает место в Dock или закрывается совсем. В первых двух случаях звук играет дальше.
+- Ты решаешь, что делает красная кнопка: программа остаётся в Dock, уходит в строку меню и не занимает место в Dock или закрывается совсем. В первых двух случаях звук играет дальше у всех. Если закрыть программу, музыка тоже остаётся в наушниках: дальше играет сама macOS, но только в одну пару.
 - Программа может открываться вместе с Маком. Но только если ты сам это включишь.
 - Одна красная кнопка возвращает все настройки к первому дню. Сначала переспросит, а работает, только если что-то менялось.
 - Мак поспал и проснулся, а всё играет как раньше.
-- Наушники называются так, как их назвал ты, а значок у них тот же, что в меню Bluetooth на Маке. На карточке виден заряд наушников и кейса.
+- Наушники называются так, как их назвал ты, а значок у них тот же, что в меню Bluetooth на Маке. Заряд наушников и кейса виден на карточке и в строке меню.
 - Моно для тех, у кого один комплект на двоих, баланс, предел громкости для детей.
 - ⌃⌥⌘T это «Поговорим», ⌃⌥⌘M выключает звук у всех, ⌃⌥⌘C подключает обе пары, ⌃⌥⌘↑ и ⌃⌥⌘↓ меняют громкость. Выбери другое начало или другие клавиши, а одна кнопка вернёт всё как было.
 - 40 языков. Программа говорит на языке твоего Мака или на любом другом, который ты выберешь.
@@ -262,17 +262,17 @@ Bluetooth всегда немного опаздывает, обычно на в
 
 ## Рядок меню: збери віконце сам
 
-Віконце в рядку меню складається з блоків: розмова, навушники кожного, гучність для всіх, вечір, програми. Усі навушники стоять одним списком: під’єднуєш одну пару або обидві, а кому треба тихіше, тому даєш власну гучність. Візьми готову схему або ввімкни потрібне й перетягни блоки у свій порядок. Малюнок поруч змінюється одразу.
+Віконце в рядку меню складається з блоків: розмова, навушники кожного, гучність для всіх, вечір, програми. Усі навушники стоять одним списком: під’єднуєш одну пару або обидві, бачиш заряд навушників і кейса, а кому треба тихіше, тому даєш власну гучність. Візьми готову схему або ввімкни потрібне й перетягни блоки у свій порядок. Малюнок поруч змінюється одразу.
 
 П’ять тем: «Дует», «Світла», «Темна», «Кінозал» з оксамитовою завісою і «Вініл». Можна обрати одну на день та іншу на ніч. До кожної є своя іконка програми.
 
 ## І ще
 
-- Ти вирішуєш, що робить червона кнопка: програма залишається в Dock, іде в рядок меню й не займає місця в Dock або закривається зовсім. У перших двох випадках звук грає далі.
+- Ти вирішуєш, що робить червона кнопка: програма залишається в Dock, іде в рядок меню й не займає місця в Dock або закривається зовсім. У перших двох випадках звук грає далі в усіх. Якщо закрити програму, музика теж лишається в навушниках: далі грає сама macOS, але тільки в одну пару.
 - Програма може відкриватися разом із Маком. Але тільки якщо ти сам це ввімкнеш.
 - Одна червона кнопка повертає всі налаштування до першого дня. Спершу перепитає, а працює, тільки якщо щось змінювалося.
 - Мак поспав і прокинувся, а все грає як раніше.
-- Навушники звуться так, як їх назвав ти, а значок у них той самий, що в меню Bluetooth на Маку. На картці видно заряд навушників і кейса.
+- Навушники звуться так, як їх назвав ти, а значок у них той самий, що в меню Bluetooth на Маку. Заряд навушників і кейса видно на картці та в рядку меню.
 - Моно для тих, у кого один комплект на двох, баланс, межа гучності для дітей.
 - ⌃⌥⌘T це «Поговоримо», ⌃⌥⌘M вимикає звук в усіх, ⌃⌥⌘C під’єднує обидві пари, ⌃⌥⌘↑ і ⌃⌥⌘↓ змінюють гучність. Обери інший початок або інші клавіші, а одна кнопка поверне все як було.
 - 40 мов. Програма говорить мовою твого Мака або будь-якою іншою, яку ти обереш.

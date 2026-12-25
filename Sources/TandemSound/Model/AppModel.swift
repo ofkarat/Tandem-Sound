@@ -22,6 +22,7 @@ final class AppModel: ObservableObject {
     }
     @Published private(set) var activeDevices: [ActiveDevice] = []
     @Published private(set) var programs: [AudioProgram] = []
+    @Published var heardPrograms = HeardPrograms()
     @Published private(set) var captureStatus: AudioCapturePermission.Status = .unknown
     @Published private(set) var routeErrors: [String: String] = [:]
     /// Result of the last "rename in macOS" per device.
@@ -80,6 +81,8 @@ final class AppModel: ObservableObject {
     private var keepAlive: Set<String> = []
     /// Counts down to the rest of the equalizer while nothing plays.
     private var silence: Timer?
+    /// Looks again at whoever has fallen silent.
+    var forgetWork: DispatchWorkItem?
 
     // MARK: - Lifecycle
 
@@ -105,11 +108,14 @@ final class AppModel: ObservableObject {
         routing.onTick = { [weak self] in self?.lineUp() }
         routing.onFailure = { [weak self] spec, error in self?.routeFailed(spec, error) }
         routing.onStarted = { [weak self] spec in
-            self?.routeFailures[spec.id] = 0
-            self?.routeErrors[spec.id] = nil
-            self?.keepOutputs()
-            self?.shareMacVolume()
-            self?.listenToSilence()
+            guard let self else { return }
+            self.routeFailures[spec.id] = 0
+            self.routeErrors[spec.id] = nil
+            self.keepOutputs()
+            // No key of the Mac reaches these headphones any more. Silence that was made in them before would last for ever.
+            if let own = self.activeDevices.first(where: { $0.address == spec.id }), own.output.uid != self.deviceMonitor.defaultOutput?.uid { OutputLoudness.setSilence(own.output.id, false) }
+            self.shareMacVolume()
+            self.listenToSilence()
         }
 
         deviceMonitor.onChange = { [weak self] in self?.devicesChanged() }
@@ -134,7 +140,7 @@ final class AppModel: ObservableObject {
         registerHotkeys()
         observeSleep()
 
-        devicesChanged()
+        devicesChanged(isLaunch: true)
         checkCapturePermission { [weak self] in
             guard let self else { return }
             self.engineAllowed = true
@@ -148,9 +154,10 @@ final class AppModel: ObservableObject {
         autoConnectAtLaunch()
     }
 
-    /// Stops all routes and puts the system audio back exactly as it was.
+    /// Stops all routes and puts the system audio back as it was. Whoever listens goes on listening: macOS itself plays in their headphones then.
     func shutdown() {
         guard started else { return }
+        let isHeard = nameHeir()
         everybodyIsHere()
         started = false
         saveNow()
@@ -159,7 +166,7 @@ final class AppModel: ObservableObject {
         // While the headphones still play, nobody hears the Mac change its output and its volume.
         keepMacVolume()
         macListeners.removeAll()
-        systemGuard?.restoreAll()
+        systemGuard?.restoreAll(isHeld: isHeard)
         routing.shutdown()
         bluetooth.stop()
         journal(.info, J("Tandem Sound quit; system audio restored"))
@@ -167,19 +174,22 @@ final class AppModel: ObservableObject {
 
     func restartEngine() {
         journal(.info, J("Restarting the audio engine"))
-        keepMacVolume()
-        routing.stopAll()
         knobs.values.forEach { $0.forget() }
         deviceMonitor.reload()
-        programMonitor.reload(structural: true)
+        programMonitor.reload()
         routeErrors.removeAll()
         routeFailures.removeAll()
         routing.bufferMode = settings.sound.bufferMode
         routing.autoBufferFrames = settings.sound.autoBufferFrames
         checkCapturePermission { [weak self] in
             self?.engineAllowed = true
+            self?.routing.rebuildAll()
             self?.devicesChanged()
         }
+        guard captureStatus != .authorized else { return }
+        // Whatever plays would only be silent.
+        keepMacVolume()
+        routing.stopAll()
     }
 
     private func checkCapturePermission(_ then: @escaping () -> Void) {
@@ -241,7 +251,6 @@ final class AppModel: ObservableObject {
         if old.sound.bufferMode != new.sound.bufferMode {
             routing.bufferMode = new.sound.bufferMode
             journal(.route, J("Rebuilding routes for the new buffer settings"))
-            keepMacVolume()
             routing.rebuildAll()
         }
         if old.devices.mapValues(\.hidden) != new.devices.mapValues(\.hidden) || old.devices.mapValues(\.order) != new.devices.mapValues(\.order) {
@@ -342,8 +351,8 @@ final class AppModel: ObservableObject {
         devicesChanged()
     }
 
-    /// Re-evaluates which Bluetooth outputs are active.
-    func devicesChanged() {
+    /// Re-evaluates which Bluetooth outputs are active. "isLaunch": macOS may have played in them already.
+    func devicesChanged(isLaunch: Bool = false) {
         guard started else { return }
         deviceMonitor.reload()
         var list: [ActiveDevice] = []
@@ -362,7 +371,10 @@ final class AppModel: ObservableObject {
             var back: Set<String> = []
             for address in new where !old.contains(address) && deviceActivated(address) { back.insert(address) }
             var s = settings
-            s.listenersChanged(from: old, to: new, back: back)
+            // Whoever listens already goes on as loud as it is, and silent if it is.
+            if isLaunch, let own = list.first(where: { $0.output.uid == deviceMonitor.defaultOutput?.uid }), let now = OutputLoudness.read(own.output.id) {
+                s.listened(own.address, now, among: new)
+            } else { s.listenersChanged(from: old, to: new, back: back) }
             setSettingsQuietly(s)
             for address in old where !new.contains(address) { deviceDeactivated(address) }
         }
@@ -499,6 +511,7 @@ final class AppModel: ObservableObject {
     private func programsChanged(structural: Bool) {
         let visible = programMonitor.visiblePrograms
         if visible != programs { programs = visible }
+        listenToPrograms()
         listenToSilence()
         for p in programMonitor.programs where p.isApp && settings.programs.knownNames[p.id] == nil {
             settings.programs.knownNames[p.id] = p.name
@@ -596,11 +609,24 @@ final class AppModel: ObservableObject {
         scheduleReroute()
     }
 
+    /// macOS itself plays in these headphones, and their sound from here is still on its way. Until it is there, the Mac must not go back to its speakers:
+    /// everybody around would hear what was meant for two ears.
+    private func isTakingOver(_ output: AudioDeviceInfo) -> Bool {
+        // Whoever has just come is not among those here yet.
+        guard let address = activeDevices.first(where: { $0.output.uid == output.uid })?.address ?? output.bluetoothAddress, routing.route(address)?.isRunning != true else { return false }
+        let own = deviceSettings(address), exceptions = settings.programs.exceptions.map(\.key)
+        switch own.source {
+        case .allMac: return !own.hidden
+        case .apps(let keys): return !own.hidden && keys.contains { programMonitor.program($0) != nil && !exceptions.contains($0) }
+        case .nothing: return false
+        }
+    }
+
     /// Keeps macOS from moving its output and its input to freshly connected headphones.
     private func keepOutputs() {
         guard started, let systemGuard else { return }
         let cards = Set(activeDevices.map(\.output.uid))
-        if let now = deviceMonitor.defaultOutput {
+        if let now = deviceMonitor.defaultOutput, !isTakingOver(now) {
             if settings.system.unrouted != .dontTouch {
                 let scene = OutputKeeper.Scene(outputs: deviceMonitor.outputs, cards: cards, speakers: deviceMonitor.builtInSpeakers, isSilent: hearsAll && isHeard, hasVolume: { OutputLoudness.canTurn($0.id) })
                 if !OutputKeeper.mustLeave(now, cards: cards) { systemGuard.outputChosen(now.uid) }

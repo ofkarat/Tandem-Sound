@@ -26,6 +26,8 @@ struct PersonBadge: View {
 /// The battery, or a trouble with the sound. It always takes one line, also for those who say nothing about their battery.
 struct PersonState: View {
     let address: String
+    /// For a picture: nobody is asked.
+    var example: BatteryInfo?
     @ObservedObject var model: AppModel
     @ObservedObject var bluetooth: BluetoothManager
     @Environment(\.palette) private var palette
@@ -34,12 +36,8 @@ struct PersonState: View {
         Group {
             if let trouble = model.routeErrors[address] {
                 Label(L("The sound does not get through. I am trying again"), systemImage: "exclamationmark.triangle").foregroundStyle(palette.warning.color).help(trouble)
-            } else if let battery = bluetooth.device(address)?.battery, let lowest = battery.lowest {
-                ViewThatFits(in: .horizontal) {
-                    level(battery, battery.text ?? "")
-                    level(battery, Fmt.percent(lowest))
-                }
-                .foregroundStyle((lowest <= AppModel.lowBattery ? palette.warning : palette.secondary).color)
+            } else if let battery = example ?? bluetooth.device(address)?.battery, !battery.isEmpty {
+                ViewThatFits(in: .horizontal) { ForEach(BatteryInfo.Detail.allCases, id: \.self) { level(battery, $0) } }
             } else {
                 Text(verbatim: L("Connected"))
             }
@@ -51,12 +49,19 @@ struct PersonState: View {
         .frame(height: Metrics.state, alignment: .leading)
     }
 
-    private func level(_ battery: BatteryInfo, _ text: String) -> some View {
+    private func level(_ battery: BatteryInfo, _ detail: BatteryInfo.Detail) -> some View {
         HStack(spacing: 4) {
-            Image(systemName: battery.symbol)
-            Text(verbatim: text).monospacedDigit()
+            Image(systemName: battery.symbol).foregroundStyle((battery.main <= AppModel.lowBattery ? palette.warning : palette.secondary).color)
+            Text(text(battery.parts(detail))).monospacedDigit()
         }
         .fixedSize()
+    }
+
+    /// What has to be charged stands out.
+    private func text(_ parts: [BatteryInfo.Part]) -> AttributedString {
+        var text = AttributedString(Fmt.list(parts.map(\.text)))
+        for part in parts where part.level <= AppModel.lowBattery { if let place = text.range(of: part.text) { text[place].foregroundColor = palette.warning.color } }
+        return text
     }
 }
 
@@ -282,19 +287,30 @@ struct ProgramVolume: View {
 }
 
 extension BatteryInfo {
-    /// "L 85 %, R 80 %, case 60 %".
-    var text: String? {
-        guard !isEmpty else { return nil }
-        var parts: [String] = []
-        if let left { parts.append(L("L") + " " + Fmt.percent(left)) }
-        if let right { parts.append(L("R") + " " + Fmt.percent(right)) }
-        if let single, left == nil, right == nil { parts.append(Fmt.percent(single)) }
-        if let caseLevel { parts.append(L("case %@", Fmt.percent(caseLevel))) }
-        return Fmt.list(parts)
+    /// How much is said where there is less room: every part, both earbuds as one, only the lowest of them.
+    enum Detail: CaseIterable { case full, short, least }
+
+    struct Part { let text: String, level: Int }
+
+    /// "L 85 %", "R 80 %", "case 60 %".
+    func parts(_ detail: Detail = .full) -> [Part] {
+        var parts: [Part] = []
+        if detail == .full {
+            if let left { parts.append(.init(text: L("L") + " " + Fmt.percent(left), level: left)) }
+            if let right { parts.append(.init(text: L("R") + " " + Fmt.percent(right), level: right)) }
+        }
+        if parts.isEmpty, let lowest { parts.append(.init(text: Fmt.percent(lowest), level: lowest)) }
+        if let caseLevel, detail != .least || parts.isEmpty { parts.append(.init(text: L("case %@", Fmt.percent(caseLevel)), level: caseLevel)) }
+        return parts
     }
 
+    var text: String? { isEmpty ? nil : Fmt.list(parts().map(\.text)) }
+
+    /// What the picture of the battery shows.
+    var main: Int { lowest ?? caseLevel ?? 0 }
+
     var symbol: String {
-        switch lowest ?? 0 {
+        switch main {
         case 88...: return "battery.100percent"
         case 63..<88: return "battery.75percent"
         case 38..<63: return "battery.50percent"

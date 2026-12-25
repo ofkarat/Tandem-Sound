@@ -74,11 +74,13 @@ import AppKit
             }
         }
     }
-    await test("five themes and five icons in the same order, and the Dock knows every icon") {
+    await test("five themes and five icons in the same order, and the Dock knows every icon and listens to this app") {
         equal(AppTheme.allCases.map(\.rawValue), ["duet", "light", "dark", "cinema", "vinyl"])
         equal(AppIcon.allCases.map(\.rawValue), ["duet", "paper", "graphite", "cinema", "vinyl"])
         let plugin = try String(contentsOf: repository.appendingPathComponent("PlugIns/DockTile/DockTile.m"), encoding: .utf8)
         for icon in AppIcon.allCases where icon != .duet { expect(plugin.contains("@\"\(icon.rawValue)\": @\"\(icon.rawValue.prefix(1).uppercased() + icon.rawValue.dropFirst())\""), icon.rawValue) }
+        let info = try String(contentsOf: repository.appendingPathComponent("Resources/Info.plist"), encoding: .utf8), own = "com.ofkarat.tandemsound"
+        expect(info.contains("<string>\(own)</string>")); expect(plugin.contains("CFSTR(\"\(own)\")")); expect(plugin.contains("addObserverForName:@\"\(DockIcon.changed.rawValue)\""))
     }
     await test("the icons and the signs are in the app") {
         for icon in AppIcon.allCases { expect(AppImages.icon(icon).size.width > 0, icon.rawValue) }

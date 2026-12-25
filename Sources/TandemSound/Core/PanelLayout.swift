@@ -36,6 +36,8 @@ struct PanelLayout: Codable, Equatable {
     private(set) var order = PanelBlock.allCases
     private(set) var on = Set(Scheme.usual.blocks)
     var people = PeopleStyle.usual
+    /// Under the names: the earbuds and the case.
+    var showsBattery = true
     /// Among everybody also those who are not connected.
     var showsAbsent = true
     /// The name of the app with "Open Window" and "Settings".
@@ -83,6 +85,7 @@ struct PanelLayout: Codable, Equatable {
         let kept = Set(read(.on, [String]()).compactMap(PanelBlock.init))
         if !kept.isEmpty { on = kept }
         showsAbsent = read(.showsAbsent, true)
+        showsBattery = read(.showsBattery, true)
         people = read(.people, .usual)
         hasHeader = read(.hasHeader, true)
         theme = read(.theme, String?.none)

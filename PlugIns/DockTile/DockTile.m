@@ -1,6 +1,7 @@
 // Tandem Sound. © 2026 Karat. All rights reserved. See LICENSE.md.
 
 #import <AppKit/AppKit.h>
+#import <sys/stat.h>
 
 /// Shows the chosen icon in the Dock while Tandem Sound is closed. The Dock loads this plug-in by itself.
 @interface TandemSoundDockTile : NSObject <NSDockTilePlugIn>
@@ -9,6 +10,22 @@
 @implementation TandemSoundDockTile {
     NSDockTile *_tile;
     id _observer;
+    NSString *_path;
+    struct stat _file;
+}
+
+- (instancetype)init {
+    if ((self = [super init])) {
+        _path = [NSBundle bundleForClass:self.class].executablePath;
+        if (_path) stat(_path.fileSystemRepresentation, &_file);
+    }
+    return self;
+}
+
+/// After an update another file lies in the place of this one.
+- (BOOL)isOutdated {
+    struct stat now;
+    return _file.st_ino && !stat(_path.fileSystemRepresentation, &now) && (now.st_ino != _file.st_ino || now.st_mtimespec.tv_sec != _file.st_mtimespec.tv_sec);
 }
 
 - (void)setDockTile:(NSDockTile *)tile {
@@ -20,6 +37,8 @@
     [self show];
     __weak TandemSoundDockTile *weakSelf = self;
     _observer = [center addObserverForName:@"com.ofkarat.tandemsound.icon" object:nil queue:NSOperationQueue.mainQueue usingBlock:^(__unused NSNotification *note) {
+        // The Dock keeps a plug-in for weeks, also when the app has been updated long ago. When this one leaves, the Dock takes the new one at once.
+        if (weakSelf.isOutdated) exit(0);
         [weakSelf show];
     }];
 }

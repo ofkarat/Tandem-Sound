@@ -43,6 +43,691 @@
  },
  "versions": [
   {
+   "version": "3.4",
+   "stories": {
+    "en": {
+     "intro": "I used to leave so abruptly that the whole room got to hear the end of your song. I have worked on my manners.",
+     "points": [
+      {
+       "title": "The music stays with you.",
+       "text": "Quit me in the middle of a song, and it goes on in your headphones: macOS takes over. Before, it jumped to the speakers, and everybody around learned what you really listen to. With one pair macOS manages alone. For two it still needs me."
+      },
+      {
+       "title": "Whoever plays is on the list.",
+       "text": "An app that began to play sometimes appeared in “Volume of the apps” only after I had been opened again. It turned out that macOS simply never mentions such things. Now I ask better questions."
+      },
+      {
+       "title": "The battery in the menu bar.",
+       "text": "Left, right and the case now stand in the panel too, right under the name. And a closed case no longer disappears. A case at 2% is not a surprise any more. If you like surprises, there is a switch for that."
+      }
+     ]
+    },
+    "uk": {
+     "intro": "Раніше я йшов так різко, що кінець пісні дослуховувала вся кімната. Попрацював над манерами.",
+     "points": [
+      {
+       "title": "Музика лишається з тобою.",
+       "text": "Закриваєш мене посеред пісні, а вона грає в навушниках далі: до справи береться сама macOS. Раніше музика перескакувала на динаміки, і всі довкола дізнавалися, що ти слухаєш насправді. З однією парою macOS справляється сама. Для двох їй досі потрібен я."
+      },
+      {
+       "title": "Хто заграв, той одразу в списку.",
+       "text": "Раніше програма іноді з’являлася в «Гучності програм», тільки коли мене відкривали заново. Виявилося, macOS про таке просто не розповідає. Тепер я ставлю їй правильні запитання."
+      },
+      {
+       "title": "Заряд у рядку меню.",
+       "text": "Лівий, правий і кейс тепер видно й у віконці, просто під іменем. А закритий кейс більше не зникає. Тож кейс на 2 % уже не сюрприз. Любиш сюрпризи? Для цього є тумблер."
+      }
+     ]
+    },
+    "ru": {
+     "intro": "Раньше я уходил так резко, что конец песни дослушивала вся комната. Поработал над манерами.",
+     "points": [
+      {
+       "title": "Музыка остаётся с тобой.",
+       "text": "Закрываешь меня посреди песни, а она играет в наушниках дальше: за дело берётся сама macOS. Раньше музыка перескакивала на динамики, и все вокруг узнавали, что ты слушаешь на самом деле. С одной парой macOS справляется сама. Для двух ей всё ещё нужен я."
+      },
+      {
+       "title": "Кто заиграл, тот сразу в списке.",
+       "text": "Раньше программа иногда появлялась в «Громкости программ», только когда меня открывали заново. Оказалось, macOS о таком просто не рассказывает. Теперь я задаю ей правильные вопросы."
+      },
+      {
+       "title": "Заряд в строке меню.",
+       "text": "Левый, правый и кейс теперь видны и в окошке, прямо под именем. А закрытый кейс больше не пропадает. Так что кейс на 2 % уже не сюрприз. Любишь сюрпризы? Для этого есть тумблер."
+      }
+     ]
+    },
+    "de": {
+     "intro": "Früher bin ich so plötzlich gegangen, dass der ganze Raum das Ende deines Liedes mithören durfte. Ich habe an meinen Manieren gearbeitet.",
+     "points": [
+      {
+       "title": "Die Musik bleibt bei dir.",
+       "text": "Beende mich mitten im Lied, und es läuft in deinen Kopfhörern weiter: macOS übernimmt. Früher sprang es auf die Lautsprecher, und alle erfuhren, was du wirklich hörst. Mit einem Paar kommt macOS allein zurecht. Für zwei braucht es immer noch mich."
+      },
+      {
+       "title": "Wer spielt, steht auf der Liste.",
+       "text": "Eine App, die zu spielen begann, erschien unter „Lautstärke der Apps“ manchmal erst, wenn man mich neu öffnete. Wie sich zeigte, erwähnt macOS so etwas einfach nie. Jetzt stelle ich bessere Fragen."
+      },
+      {
+       "title": "Die Batterie in der Menüleiste.",
+       "text": "Links, rechts und das Case stehen jetzt auch im Menü der Menüleiste, direkt unter dem Namen. Und ein geschlossenes Case verschwindet nicht mehr. Ein Case mit 2 % ist keine Überraschung mehr. Wer Überraschungen mag: Dafür gibt es einen Schalter."
+      }
+     ]
+    },
+    "fr": {
+     "intro": "Avant, je partais si brusquement que toute la pièce entendait la fin de ta chanson. J’ai travaillé mes manières.",
+     "points": [
+      {
+       "title": "La musique reste avec toi.",
+       "text": "Quitte-moi au milieu d’une chanson, et elle continue dans tes écouteurs : macOS prend le relais. Avant, elle sautait sur les haut-parleurs, et tout le monde apprenait ce que tu écoutes vraiment. Avec une paire, macOS se débrouille seul. Pour deux, il a encore besoin de moi."
+      },
+      {
+       "title": "Qui joue est dans la liste.",
+       "text": "Une app qui se mettait à jouer n’apparaissait parfois dans « Volume des apps » qu’après m’avoir rouvert. Il se trouve que macOS n’en parle tout simplement jamais. Maintenant, je pose de meilleures questions."
+      },
+      {
+       "title": "La batterie dans la barre des menus.",
+       "text": "Gauche, droit et boîtier s’affichent maintenant aussi dans le panneau, juste sous le nom. Et un boîtier fermé ne disparaît plus. Un boîtier à 2 % n’est plus une surprise. Tu aimes les surprises ? Il y a un interrupteur pour ça."
+      }
+     ]
+    },
+    "es": {
+     "intro": "Antes me iba tan de golpe que toda la habitación oía el final de tu canción. He trabajado mis modales.",
+     "points": [
+      {
+       "title": "La música se queda contigo.",
+       "text": "Ciérrame en mitad de una canción y seguirá sonando en tus auriculares: macOS toma el relevo. Antes saltaba a los altavoces y todos se enteraban de lo que escuchas de verdad. Con un par, macOS se las arregla solo. Para dos todavía me necesita."
+      },
+      {
+       "title": "Quien suena está en la lista.",
+       "text": "A veces, una app que empezaba a sonar no aparecía en «Volumen de las apps» hasta que me abrías de nuevo. Resulta que macOS simplemente no lo cuenta. Ahora hago mejores preguntas."
+      },
+      {
+       "title": "La batería en la barra de menús.",
+       "text": "Izquierdo, derecho y estuche están ahora también en el panel, justo debajo del nombre. Y un estuche cerrado ya no desaparece. Un estuche al 2 % ya no es una sorpresa. ¿Te gustan las sorpresas? Para eso hay un interruptor."
+      }
+     ]
+    },
+    "es-419": {
+     "intro": "Antes me iba tan de golpe que todo el cuarto escuchaba el final de tu canción. He trabajado en mis modales.",
+     "points": [
+      {
+       "title": "La música se queda contigo.",
+       "text": "Ciérrame a la mitad de una canción y seguirá sonando en tus audífonos: macOS toma el relevo. Antes saltaba a las bocinas y todos se enteraban de lo que de verdad escuchas. Con un par, macOS se las arregla solo. Para dos todavía me necesita."
+      },
+      {
+       "title": "Quien suena está en la lista.",
+       "text": "A veces, una app que empezaba a sonar no aparecía en “Volumen de las apps” hasta que me abrías de nuevo. Resulta que macOS simplemente no lo cuenta. Ahora hago mejores preguntas."
+      },
+      {
+       "title": "La batería en la barra de menús.",
+       "text": "Izquierdo, derecho y estuche ahora también están en el panel, justo debajo del nombre. Y un estuche cerrado ya no desaparece. Un estuche al 2 % ya no es una sorpresa. ¿Te gustan las sorpresas? Para eso hay un interruptor."
+      }
+     ]
+    },
+    "it": {
+     "intro": "Prima me ne andavo così di colpo che tutta la stanza sentiva la fine della tua canzone. Ho lavorato sulle buone maniere.",
+     "points": [
+      {
+       "title": "La musica resta con te.",
+       "text": "Chiudimi a metà canzone, e nelle tue cuffie continua: ci pensa macOS. Prima saltava agli altoparlanti, e tutti scoprivano che cosa ascolti davvero. Con un paio macOS se la cava da solo. Per due ha ancora bisogno di me."
+      },
+      {
+       "title": "Chi suona è nell’elenco.",
+       "text": "Un’app che iniziava a suonare a volte compariva in “Volume delle app” solo dopo avermi riaperto. A quanto pare macOS di queste cose semplicemente non parla. Ora faccio domande migliori."
+      },
+      {
+       "title": "La batteria nella barra dei menu.",
+       "text": "Sinistro, destro e custodia ora stanno anche nel pannello, proprio sotto il nome. E una custodia chiusa non sparisce più. Una custodia al 2% non è più una sorpresa. Ti piacciono le sorprese? C’è un interruttore anche per questo."
+      }
+     ]
+    },
+    "pt-BR": {
+     "intro": "Antes eu saía tão de repente que a sala inteira ouvia o fim da sua música. Trabalhei nos meus modos.",
+     "points": [
+      {
+       "title": "A música fica com você.",
+       "text": "Feche-me no meio de uma música, e ela continua nos seus fones: o macOS assume. Antes ela pulava para os alto-falantes, e todo mundo descobria o que você ouve de verdade. Com um par, o macOS se vira sozinho. Para dois, ele ainda precisa de mim."
+      },
+      {
+       "title": "Quem toca está na lista.",
+       "text": "Um app que começava a tocar às vezes só aparecia em “Volume dos apps” depois que me abriam de novo. Acontece que o macOS simplesmente não comenta essas coisas. Agora eu faço perguntas melhores."
+      },
+      {
+       "title": "A bateria na barra de menus.",
+       "text": "Esquerdo, direito e estojo agora também aparecem no painel, logo abaixo do nome. E um estojo fechado não some mais. Um estojo com 2% não é mais surpresa. Gosta de surpresas? Tem um botão para isso."
+      }
+     ]
+    },
+    "pt-PT": {
+     "intro": "Antes eu saía tão de repente que a sala inteira ouvia o fim da tua música. Trabalhei as minhas maneiras.",
+     "points": [
+      {
+       "title": "A música fica contigo.",
+       "text": "Fecha-me a meio de uma música, e ela continua nos teus auscultadores: o macOS assume. Antes saltava para os altifalantes, e toda a gente ficava a saber o que ouves de verdade. Com um par, o macOS desenrasca-se sozinho. Para dois, ainda precisa de mim."
+      },
+      {
+       "title": "Quem toca está na lista.",
+       "text": "Uma app que começava a tocar às vezes só aparecia em “Volume das apps” depois de me abrirem de novo. Afinal, o macOS simplesmente não fala dessas coisas. Agora faço perguntas melhores."
+      },
+      {
+       "title": "A bateria na barra de menus.",
+       "text": "Esquerdo, direito e caixa aparecem agora também no painel, logo por baixo do nome. E uma caixa fechada já não desaparece. Uma caixa com 2% já não é surpresa. Gostas de surpresas? Há um interruptor para isso."
+      }
+     ]
+    },
+    "nl": {
+     "intro": "Vroeger vertrok ik zo plotseling dat de hele kamer het einde van je liedje te horen kreeg. Ik heb aan mijn manieren gewerkt.",
+     "points": [
+      {
+       "title": "De muziek blijft bij jou.",
+       "text": "Sluit me af midden in een liedje, en het speelt verder in je koptelefoon: macOS neemt het over. Vroeger sprong het naar de luidsprekers, en wist iedereen waar je echt naar luistert. Met één paar redt macOS zich alleen. Voor twee heeft het mij nog steeds nodig."
+      },
+      {
+       "title": "Wie speelt, staat op de lijst.",
+       "text": "Een app die begon te spelen, verscheen soms pas bij ‘Volume van de apps’ als ik opnieuw werd geopend. Het bleek dat macOS zoiets gewoon nooit vertelt. Nu stel ik betere vragen."
+      },
+      {
+       "title": "De batterij in de menubalk.",
+       "text": "Links, rechts en de case staan nu ook in het paneel, vlak onder de naam. En een gesloten case verdwijnt niet meer. Een case op 2% is geen verrassing meer. Hou je van verrassingen? Daar is een schakelaar voor."
+      }
+     ]
+    },
+    "pl": {
+     "intro": "Dawniej wychodziłem tak nagle, że końca twojej piosenki słuchał cały pokój. Popracowałem nad manierami.",
+     "points": [
+      {
+       "title": "Muzyka zostaje z tobą.",
+       "text": "Zamykasz mnie w środku piosenki, a ona gra w słuchawkach dalej: przejmuje ją macOS. Dawniej przeskakiwała na głośniki i wszyscy dowiadywali się, czego naprawdę słuchasz. Z jedną parą macOS radzi sobie sam. Do dwóch wciąż potrzebuje mnie."
+      },
+      {
+       "title": "Kto gra, jest na liście.",
+       "text": "Aplikacja, która zaczynała grać, czasem pojawiała się w „Głośności aplikacji” dopiero po ponownym otwarciu mnie. Okazało się, że macOS o takich rzeczach po prostu nie mówi. Teraz zadaję lepsze pytania."
+      },
+      {
+       "title": "Bateria na pasku menu.",
+       "text": "Lewa, prawa i etui są teraz także w panelu, tuż pod nazwą. A zamknięte etui już nie znika. Etui z 2% to już nie niespodzianka. Lubisz niespodzianki? Jest na to przełącznik."
+      }
+     ]
+    },
+    "cs": {
+     "intro": "Dřív jsem odcházel tak náhle, že konec tvé písničky slyšela celá místnost. Zapracoval jsem na svém chování.",
+     "points": [
+      {
+       "title": "Hudba zůstává s tebou.",
+       "text": "Ukončíš mě uprostřed písničky a ona hraje ve sluchátkách dál: převezme ji macOS. Dřív přeskočila do reproduktorů a všichni se dozvěděli, co doopravdy posloucháš. S jedněmi sluchátky si macOS poradí sám. Na dvoje pořád potřebuje mě."
+      },
+      {
+       "title": "Kdo hraje, je na seznamu.",
+       "text": "Aplikace, která začala hrát, se v „Hlasitosti aplikací“ někdy objevila, až když mě někdo znovu otevřel. Ukázalo se, že macOS o takových věcech prostě nemluví. Teď kladu lepší otázky."
+      },
+      {
+       "title": "Baterie v řádku nabídek.",
+       "text": "Levé, pravé a pouzdro jsou teď i v panelu, přímo pod názvem. A zavřené pouzdro už nezmizí. Pouzdro se 2 % už není překvapení. Líbí se ti překvapení? Na to je přepínač."
+      }
+     ]
+    },
+    "sk": {
+     "intro": "Kedysi som odchádzal tak náhle, že koniec tvojej pesničky počula celá miestnosť. Popracoval som na svojom správaní.",
+     "points": [
+      {
+       "title": "Hudba zostáva s tebou.",
+       "text": "Ukončíš ma uprostred pesničky a ona hrá v slúchadlách ďalej: prevezme ju macOS. Kedysi preskočila do reproduktorov a všetci sa dozvedeli, čo naozaj počúvaš. S jednými slúchadlami si macOS poradí sám. Na dvoje stále potrebuje mňa."
+      },
+      {
+       "title": "Kto hrá, je v zozname.",
+       "text": "Aplikácia, ktorá začala hrať, sa v „Hlasitosti aplikácií“ niekedy objavila, až keď ma niekto znova otvoril. Ukázalo sa, že macOS o takých veciach jednoducho nehovorí. Teraz kladiem lepšie otázky."
+      },
+      {
+       "title": "Batéria v lište.",
+       "text": "Ľavé, pravé a puzdro sú teraz aj v paneli, priamo pod názvom. A zatvorené puzdro už nezmizne. Puzdro s 2 % už nie je prekvapenie. Páčia sa ti prekvapenia? Na to je prepínač."
+      }
+     ]
+    },
+    "sl": {
+     "intro": "Prej sem odhajal tako nenadoma, da je konec tvoje pesmi slišala vsa soba. Delal sem na svojih manirah.",
+     "points": [
+      {
+       "title": "Glasba ostane s teboj.",
+       "text": "Zapreš me sredi pesmi, ona pa v slušalkah igra naprej: prevzame jo macOS. Prej je skočila na zvočnike in vsi so izvedeli, kaj v resnici poslušaš. Z enim parom se macOS znajde sam. Za dva me še vedno potrebuje."
+      },
+      {
+       "title": "Kdor igra, je na seznamu.",
+       "text": "Aplikacija, ki je začela igrati, se je v »Glasnosti aplikacij« včasih pojavila šele, ko so me znova odprli. Izkazalo se je, da macOS o tem preprosto ne govori. Zdaj postavljam boljša vprašanja."
+      },
+      {
+       "title": "Baterija v menijski vrstici.",
+       "text": "Leva, desna in etui so zdaj tudi na plošči, tik pod imenom. In zaprt etui ne izgine več. Etui z 2 % ni več presenečenje. So ti presenečenja všeč? Za to je stikalo."
+      }
+     ]
+    },
+    "hr": {
+     "intro": "Prije sam odlazio tako naglo da je kraj tvoje pjesme čula cijela soba. Poradio sam na manirama.",
+     "points": [
+      {
+       "title": "Glazba ostaje s tobom.",
+       "text": "Zatvoriš me usred pjesme, a ona u slušalicama svira dalje: preuzima je macOS. Prije je preskakala na zvučnike i svi su saznali što zapravo slušaš. S jednim parom macOS se snalazi sam. Za dva mu još uvijek trebam ja."
+      },
+      {
+       "title": "Tko svira, taj je na popisu.",
+       "text": "Aplikacija koja bi počela svirati ponekad se u „Glasnoći aplikacija” pojavila tek kad bi me netko ponovno otvorio. Pokazalo se da macOS o tome jednostavno ne govori. Sada postavljam bolja pitanja."
+      },
+      {
+       "title": "Baterija na traci s izbornicima.",
+       "text": "Lijeva, desna i kutija sada su i na ploči, odmah ispod naziva. A zatvorena kutija više ne nestaje. Kutija s 2 % više nije iznenađenje. Voliš iznenađenja? Za to postoji prekidač."
+      }
+     ]
+    },
+    "hu": {
+     "intro": "Régen olyan hirtelen távoztam, hogy a dalod végét az egész szoba hallgatta. Dolgoztam a modoromon.",
+     "points": [
+      {
+       "title": "A zene veled marad.",
+       "text": "Kilépsz belőlem egy dal közepén, és a fejhallgatódban tovább szól: a macOS veszi át. Régen átugrott a hangszórókra, és mindenki megtudta, mit hallgatsz valójában. Egy párral a macOS egyedül is boldogul. Kettőhöz még mindig én kellek."
+      },
+      {
+       "title": "Aki szól, az a listán van.",
+       "text": "Egy app, amely megszólalt, „Az appok hangereje” alatt néha csak akkor jelent meg, amikor újra megnyitottak. Kiderült, hogy a macOS ilyesmiről egyszerűen nem beszél. Most jobb kérdéseket teszek fel."
+      },
+      {
+       "title": "Töltöttség a menüsorban.",
+       "text": "A bal, a jobb és a tok most már a panelen is ott van, közvetlenül a név alatt. És a becsukott tok többé nem tűnik el. A 2%-os tok már nem meglepetés. Szereted a meglepetéseket? Arra is van kapcsoló."
+      }
+     ]
+    },
+    "ro": {
+     "intro": "Înainte plecam atât de brusc, încât toată camera auzea finalul melodiei tale. Am lucrat la bunele maniere.",
+     "points": [
+      {
+       "title": "Muzica rămâne cu tine.",
+       "text": "Închide-mă în mijlocul unei melodii, iar ea continuă în căștile tale: o preia macOS. Înainte sărea în difuzoare și toți aflau ce asculți de fapt. Cu o pereche, macOS se descurcă singur. Pentru două încă are nevoie de mine."
+      },
+      {
+       "title": "Cine cântă e pe listă.",
+       "text": "O aplicație care începea să cânte apărea uneori în „Volumul aplicațiilor” abia după ce eram deschis din nou. S-a dovedit că macOS pur și simplu nu pomenește așa ceva. Acum pun întrebări mai bune."
+      },
+      {
+       "title": "Bateria în bara de meniu.",
+       "text": "Stânga, dreapta și carcasa apar acum și în panou, chiar sub nume. Iar o carcasă închisă nu mai dispare. O carcasă cu 2 % nu mai e o surpriză. Îți plac surprizele? Există un comutator pentru asta."
+      }
+     ]
+    },
+    "bg": {
+     "intro": "Преди си тръгвах толкова рязко, че края на песента ти го дослушваше цялата стая. Поработих върху обноските си.",
+     "points": [
+      {
+       "title": "Музиката остава с теб.",
+       "text": "Затваряш ме по средата на песен, а тя продължава в слушалките ти: поема я macOS. Преди прескачаше към високоговорителите и всички научаваха какво слушаш наистина. С един чифт macOS се справя сам. За два все още има нужда от мен."
+      },
+      {
+       "title": "Който свири, е в списъка.",
+       "text": "Приложение, което започваше да свири, понякога се появяваше в „Сила на приложенията“ едва когато ме отворят отново. Оказа се, че macOS просто не говори за такива неща. Сега задавам по-добри въпроси."
+      },
+      {
+       "title": "Батерията в лентата с менюта.",
+       "text": "Лява, дясна и кутията вече са и в панела, точно под името. А затворената кутия вече не изчезва. Кутия с 2% вече не е изненада. Обичаш изненади? За това има превключвател."
+      }
+     ]
+    },
+    "el": {
+     "intro": "Παλιά έφευγα τόσο απότομα που το τέλος του τραγουδιού σου το άκουγε όλο το δωμάτιο. Δούλεψα πάνω στους τρόπους μου.",
+     "points": [
+      {
+       "title": "Η μουσική μένει μαζί σου.",
+       "text": "Με κλείνεις στη μέση ενός τραγουδιού και συνεχίζει στα ακουστικά σου: αναλαμβάνει το macOS. Παλιά πηδούσε στα ηχεία και όλοι μάθαιναν τι ακούς στ’ αλήθεια. Με ένα ζευγάρι το macOS τα βγάζει πέρα μόνο του. Για δύο με χρειάζεται ακόμα."
+      },
+      {
+       "title": "Όποιος παίζει είναι στη λίστα.",
+       "text": "Μια εφαρμογή που άρχιζε να παίζει εμφανιζόταν καμιά φορά στην «Ένταση των εφαρμογών» μόνο αφού με άνοιγαν ξανά. Αποδείχθηκε ότι το macOS απλώς δεν λέει κουβέντα για τέτοια. Τώρα κάνω καλύτερες ερωτήσεις."
+      },
+      {
+       "title": "Η μπαταρία στη γραμμή μενού.",
+       "text": "Αριστερό, δεξί και θήκη είναι τώρα και στον πίνακα, ακριβώς κάτω από το όνομα. Και μια κλειστή θήκη δεν εξαφανίζεται πια. Μια θήκη στο 2% δεν είναι πια έκπληξη. Σου αρέσουν οι εκπλήξεις; Υπάρχει διακόπτης γι’ αυτό."
+      }
+     ]
+    },
+    "tr": {
+     "intro": "Eskiden öyle ani giderdim ki şarkının sonunu bütün oda dinlerdi. Görgüm üzerinde çalıştım.",
+     "points": [
+      {
+       "title": "Müzik seninle kalıyor.",
+       "text": "Beni şarkının ortasında kapat, kulaklığında çalmaya devam eder: macOS devralır. Eskiden hoparlörlere atlardı ve aslında ne dinlediğini herkes öğrenirdi. Tek çiftle macOS kendi başına idare eder. İki çift için hâlâ bana ihtiyacı var."
+      },
+      {
+       "title": "Çalan listede.",
+       "text": "Çalmaya başlayan bir uygulama bazen “Uygulamaların sesi” altında ancak ben yeniden açılınca görünüyordu. Meğer macOS böyle şeylerden hiç söz etmezmiş. Artık daha iyi sorular soruyorum."
+      },
+      {
+       "title": "Menü çubuğunda pil.",
+       "text": "Sol, sağ ve kutu artık panelde de var, tam adın altında. Kapalı kutu da artık kaybolmuyor. %2’deki bir kutu artık sürpriz değil. Sürprizleri sever misin? Onun için bir anahtar var."
+      }
+     ]
+    },
+    "sv": {
+     "intro": "Förr gick jag så tvärt att hela rummet fick höra slutet på din låt. Jag har jobbat på mitt uppförande.",
+     "points": [
+      {
+       "title": "Musiken stannar hos dig.",
+       "text": "Avsluta mig mitt i en låt, så spelar den vidare i dina hörlurar: macOS tar över. Förr hoppade den till högtalarna, och alla fick veta vad du egentligen lyssnar på. Ett par klarar macOS själv. För två behöver det fortfarande mig."
+      },
+      {
+       "title": "Den som spelar finns på listan.",
+       "text": "En app som började spela dök ibland upp under ”Apparnas volym” först när jag öppnades på nytt. Det visade sig att macOS helt enkelt aldrig nämner sådant. Nu ställer jag bättre frågor."
+      },
+      {
+       "title": "Batteriet i menyraden.",
+       "text": "Vänster, höger och etuiet syns nu också i panelen, precis under namnet. Och ett stängt etui försvinner inte längre. Ett etui på 2 % är ingen överraskning längre. Gillar du överraskningar? Det finns en omkopplare för det."
+      }
+     ]
+    },
+    "da": {
+     "intro": "Før gik jeg så brat, at hele stuen hørte slutningen på din sang. Jeg har arbejdet på mine manerer.",
+     "points": [
+      {
+       "title": "Musikken bliver hos dig.",
+       "text": "Luk mig midt i en sang, og den spiller videre i dine hovedtelefoner: macOS tager over. Før sprang den til højttalerne, og alle fandt ud af, hvad du i virkeligheden hører. Ét par klarer macOS selv. Til to har den stadig brug for mig."
+      },
+      {
+       "title": "Den, der spiller, er på listen.",
+       "text": "En app, der begyndte at spille, dukkede nogle gange først op under “Appenes lydstyrke”, når jeg blev åbnet igen. Det viste sig, at macOS simpelthen aldrig nævner den slags. Nu stiller jeg bedre spørgsmål."
+      },
+      {
+       "title": "Batteriet i menulinjen.",
+       "text": "Venstre, højre og etuiet står nu også i panelet, lige under navnet. Og et lukket etui forsvinder ikke længere. Et etui på 2 % er ikke en overraskelse mere. Kan du lide overraskelser? Der er en kontakt til det."
+      }
+     ]
+    },
+    "nb": {
+     "intro": "Før gikk jeg så brått at hele rommet fikk høre slutten på sangen din. Jeg har jobbet med manerene mine.",
+     "points": [
+      {
+       "title": "Musikken blir hos deg.",
+       "text": "Avslutt meg midt i en sang, og den spiller videre i hodetelefonene dine: macOS tar over. Før hoppet den til høyttalerne, og alle fikk vite hva du egentlig hører på. Ett par klarer macOS alene. Til to trenger det fortsatt meg."
+      },
+      {
+       "title": "Den som spiller, står på listen.",
+       "text": "En app som begynte å spille, dukket noen ganger først opp under «Volum for appene» når jeg ble åpnet på nytt. Det viste seg at macOS rett og slett aldri nevner slikt. Nå stiller jeg bedre spørsmål."
+      },
+      {
+       "title": "Batteriet i menylinjen.",
+       "text": "Venstre, høyre og etuiet står nå også i panelet, rett under navnet. Og et lukket etui forsvinner ikke lenger. Et etui på 2 % er ingen overraskelse lenger. Liker du overraskelser? Det finnes en bryter for det."
+      }
+     ]
+    },
+    "fi": {
+     "intro": "Ennen lähdin niin äkkiä, että koko huone sai kuulla laulusi lopun. Olen opetellut tapoja.",
+     "points": [
+      {
+       "title": "Musiikki jää luoksesi.",
+       "text": "Lopeta minut kesken laulun, ja se jatkuu kuulokkeissasi: macOS ottaa ohjat. Ennen se hyppäsi kaiuttimiin, ja kaikki saivat tietää, mitä oikeasti kuuntelet. Yhden parin kanssa macOS pärjää yksin. Kahteen se tarvitsee yhä minua."
+      },
+      {
+       "title": "Joka soi, on luettelossa.",
+       "text": "Soimaan alkanut appi ilmestyi joskus kohtaan ”Appien voimakkuus” vasta, kun minut avattiin uudelleen. Kävi ilmi, että macOS ei yksinkertaisesti mainitse sellaista. Nyt esitän parempia kysymyksiä."
+      },
+      {
+       "title": "Akku valikkorivissä.",
+       "text": "Vasen, oikea ja kotelo näkyvät nyt myös paneelissa, suoraan nimen alla. Eikä suljettu kotelo enää katoa. Kotelo, jossa on 2 %, ei ole enää yllätys. Pidätkö yllätyksistä? Sitä varten on kytkin."
+      }
+     ]
+    },
+    "et": {
+     "intro": "Varem lahkusin nii järsult, et sinu laulu lõppu kuulas terve tuba. Olen oma kommete kallal tööd teinud.",
+     "points": [
+      {
+       "title": "Muusika jääb sinuga.",
+       "text": "Sulge mind keset laulu ja see mängib su kõrvaklappides edasi: macOS võtab üle. Varem hüppas see kõlaritesse ja kõik said teada, mida sa tegelikult kuulad. Ühe paariga saab macOS ise hakkama. Kahe jaoks vajab ta ikka veel mind."
+      },
+      {
+       "title": "Kes mängib, on loendis.",
+       "text": "Mängima hakanud rakendus ilmus „Rakenduste helitugevuse“ alla mõnikord alles siis, kui mind uuesti avati. Selgus, et macOS lihtsalt ei räägi sellistest asjadest. Nüüd esitan paremaid küsimusi."
+      },
+      {
+       "title": "Aku menüüribal.",
+       "text": "Vasak, parem ja karp on nüüd ka paneelil, otse nime all. Ja suletud karp ei kao enam ära. Karp 2% juures pole enam üllatus. Meeldivad üllatused? Selleks on lüliti."
+      }
+     ]
+    },
+    "lv": {
+     "intro": "Agrāk es aizgāju tik strauji, ka tavas dziesmas beigas dzirdēja visa istaba. Es piestrādāju pie manierēm.",
+     "points": [
+      {
+       "title": "Mūzika paliek ar tevi.",
+       "text": "Aizver mani dziesmas vidū, un tā austiņās skan tālāk: to pārņem macOS. Agrāk tā pārlēca uz skaļruņiem, un visi uzzināja, ko tu patiesībā klausies. Ar vienu pāri macOS tiek galā pati. Diviem tai joprojām vajag mani."
+      },
+      {
+       "title": "Kas skan, tas ir sarakstā.",
+       "text": "Lietotne, kas sāka skanēt, sadaļā “Lietotņu skaļums” dažreiz parādījās tikai tad, kad mani atvēra no jauna. Izrādījās, ka macOS par tādām lietām vienkārši nerunā. Tagad es uzdodu labākus jautājumus."
+      },
+      {
+       "title": "Akumulators izvēlņu joslā.",
+       "text": "Kreisā, labā un futrālis tagad ir arī panelī, tieši zem nosaukuma. Un aizvērts futrālis vairs nepazūd. Futrālis ar 2% vairs nav pārsteigums. Patīk pārsteigumi? Tam ir slēdzis."
+      }
+     ]
+    },
+    "lt": {
+     "intro": "Anksčiau išeidavau taip staigiai, kad tavo dainos pabaigą išgirsdavo visas kambarys. Padirbėjau prie manierų.",
+     "points": [
+      {
+       "title": "Muzika lieka su tavimi.",
+       "text": "Uždaryk mane vidury dainos, ir ji ausinėse gros toliau: ją perims „macOS“. Anksčiau ji peršokdavo į garsiakalbius, ir visi sužinodavo, ko iš tikrųjų klausaisi. Su viena pora „macOS“ susitvarko pati. Dviem jai vis dar reikia manęs."
+      },
+      {
+       "title": "Kas groja, tas sąraše.",
+       "text": "Programa, kuri pradėdavo groti, kartais atsirasdavo „Programų garsume“ tik tada, kai mane atverdavo iš naujo. Pasirodo, „macOS“ apie tokius dalykus tiesiog nekalba. Dabar užduodu geresnius klausimus."
+      },
+      {
+       "title": "Baterija meniu juostoje.",
+       "text": "Kairė, dešinė ir dėklas dabar yra ir skydelyje, tiesiai po pavadinimu. O uždarytas dėklas nebedingsta. Dėklas su 2 % jau nebe staigmena. Patinka staigmenos? Tam yra jungiklis."
+      }
+     ]
+    },
+    "ca": {
+     "intro": "Abans marxava tan de cop que tota l’habitació sentia el final de la teva cançó. He treballat els meus modals.",
+     "points": [
+      {
+       "title": "La música es queda amb tu.",
+       "text": "Tanca’m a mitja cançó i continuarà sonant als teus auriculars: macOS n’agafa el relleu. Abans saltava als altaveus i tothom sabia què escoltes de debò. Amb un parell, macOS se’n surt sol. Per a dos encara em necessita."
+      },
+      {
+       "title": "Qui sona és a la llista.",
+       "text": "De vegades, una app que començava a sonar no apareixia a «Volum de les apps» fins que em tornaven a obrir. Resulta que macOS simplement no en parla mai. Ara faig preguntes millors."
+      },
+      {
+       "title": "La bateria a la barra de menús.",
+       "text": "Esquerre, dret i estoig ara també són al tauler, just sota el nom. I un estoig tancat ja no desapareix. Un estoig al 2 % ja no és una sorpresa. T’agraden les sorpreses? Per a això hi ha un interruptor."
+      }
+     ]
+    },
+    "ja": {
+     "intro": "以前の私は立ち去り方が急すぎて、曲の終わりを部屋中のみんなに聴かせていました。マナーを身につけました。",
+     "points": [
+      {
+       "title": "音楽はあなたのもとに。",
+       "text": "曲の途中で私を終了しても、ヘッドフォンではそのまま続きます。macOSが引き継ぐからです。以前はスピーカーに飛び移り、本当は何を聴いているのかが周りに知られていました。1組ならmacOSだけで大丈夫。2組となると、まだ私が必要です。"
+      },
+      {
+       "title": "鳴ったら、すぐリストに。",
+       "text": "鳴り始めたアプリが、私を開き直すまで「アプリの音量」に出てこないことがありました。macOSはそういうことを一切教えてくれないのだとわかりました。今は、もっと上手に質問しています。"
+      },
+      {
+       "title": "メニューバーにバッテリー。",
+       "text": "左、右、ケースの残量が、パネルの名前のすぐ下にも並びます。閉じたケースの表示も、もう消えません。残り2%のケースに驚くこともなくなります。驚くのがお好きな方には、スイッチがあります。"
+      }
+     ]
+    },
+    "ko": {
+     "intro": "예전에는 너무 갑자기 떠나서, 노래의 끝부분을 온 방이 함께 들어야 했습니다. 예절을 익혔습니다.",
+     "points": [
+      {
+       "title": "음악은 당신 곁에 남습니다.",
+       "text": "노래 중간에 저를 종료해도 헤드폰에서는 계속 이어집니다. macOS가 이어받으니까요. 예전에는 스피커로 튀어 나가서, 진짜로 무엇을 듣는지 모두가 알게 됐습니다. 한 쌍은 macOS 혼자서도 됩니다. 두 쌍에는 아직 제가 필요합니다."
+      },
+      {
+       "title": "소리가 나면 바로 목록에.",
+       "text": "소리를 내기 시작한 앱이 저를 다시 열어야만 ‘앱 음량’에 나타날 때가 있었습니다. 알고 보니 macOS는 그런 일을 아예 말해 주지 않더군요. 이제는 더 좋은 질문을 합니다."
+      },
+      {
+       "title": "메뉴 막대의 배터리.",
+       "text": "왼쪽, 오른쪽, 케이스가 이제 패널에서도 이름 바로 아래에 있습니다. 닫은 케이스도 더는 사라지지 않습니다. 2% 남은 케이스는 이제 놀랄 일이 아닙니다. 놀라는 게 좋다면, 그걸 위한 스위치도 있습니다."
+      }
+     ]
+    },
+    "zh-Hans": {
+     "intro": "以前我走得太突然，结果你那首歌的结尾全屋的人都听见了。我改了改自己的礼貌。",
+     "points": [
+      {
+       "title": "音乐留在你身边。",
+       "text": "歌放到一半把我退出，耳机里照样继续：macOS会接手。以前音乐会跳到扬声器上，周围的人就都知道你真正在听什么了。一副耳机，macOS自己就能应付。两副，它还是需要我。"
+      },
+      {
+       "title": "谁在播放，谁就在列表里。",
+       "text": "以前有的App开始播放后，要等把我重新打开才会出现在“App音量”里。原来macOS根本不会提这种事。现在我学会了怎么问。"
+      },
+      {
+       "title": "菜单栏里的电量。",
+       "text": "左、右和充电盒现在也显示在面板里，就在名称下方。合上的充电盒也不会再消失。只剩2%的充电盒不再是惊喜。喜欢惊喜？有个开关专门管这个。"
+      }
+     ]
+    },
+    "zh-Hant": {
+     "intro": "以前我走得太突然，結果你那首歌的結尾全屋子的人都聽見了。我改了改自己的禮貌。",
+     "points": [
+      {
+       "title": "音樂留在你身邊。",
+       "text": "歌放到一半把我結束，耳機裡照樣繼續：macOS會接手。以前音樂會跳到揚聲器上，周圍的人就都知道你真正在聽什麼了。一副耳機，macOS自己就能應付。兩副，它還是需要我。"
+      },
+      {
+       "title": "誰在播放，誰就在列表裡。",
+       "text": "以前有的App開始播放後，要等把我重新打開才會出現在「App音量」裡。原來macOS根本不會提這種事。現在我學會了怎麼問。"
+      },
+      {
+       "title": "選單列裡的電量。",
+       "text": "左、右和充電盒現在也顯示在面板裡，就在名稱下方。合上的充電盒也不會再消失。只剩2%的充電盒不再是驚喜。喜歡驚喜？有個開關專門管這個。"
+      }
+     ]
+    },
+    "vi": {
+     "intro": "Trước đây tôi bỏ đi đột ngột đến mức cả phòng được nghe đoạn kết bài hát của bạn. Tôi đã rèn lại phép lịch sự.",
+     "points": [
+      {
+       "title": "Nhạc ở lại với bạn.",
+       "text": "Thoát tôi giữa bài, nhạc vẫn tiếp tục trong tai nghe của bạn: macOS sẽ tiếp quản. Trước đây nhạc nhảy sang loa, và ai cũng biết thật ra bạn nghe gì. Với một tai nghe, macOS tự lo được. Với hai, nó vẫn cần tôi."
+      },
+      {
+       "title": "Ai phát là có trong danh sách.",
+       "text": "Có khi một ứng dụng bắt đầu phát mà chỉ hiện trong “Âm lượng ứng dụng” sau khi tôi được mở lại. Hóa ra macOS chẳng bao giờ nhắc đến chuyện đó. Giờ tôi đã biết cách hỏi."
+      },
+      {
+       "title": "Pin trên thanh menu.",
+       "text": "Bên trái, bên phải và hộp giờ có cả trong bảng điều khiển, ngay dưới tên. Và hộp đóng nắp không còn biến mất nữa. Hộp còn 2% không còn là bất ngờ. Bạn thích bất ngờ? Có một công tắc cho việc đó."
+      }
+     ]
+    },
+    "th": {
+     "intro": "เมื่อก่อนผมจากไปกะทันหันจนทั้งห้องได้ฟังท้ายเพลงของคุณ ผมฝึกมารยาทมาแล้ว",
+     "points": [
+      {
+       "title": "เพลงยังอยู่กับคุณ",
+       "text": "ปิดผมกลางเพลง แล้วเพลงก็เล่นต่อในหูฟังของคุณ เพราะ macOS รับช่วงต่อ เมื่อก่อนเพลงกระโดดไปออกลำโพง แล้วทุกคนก็รู้ว่าจริงๆ แล้วคุณฟังอะไร ถ้ามีคู่เดียว macOS จัดการเองได้ แต่ถ้าสองคู่ก็ยังต้องมีผม"
+      },
+      {
+       "title": "ใครเล่นก็อยู่ในรายการ",
+       "text": "บางครั้งแอปที่เริ่มเล่นจะโผล่ใน “ระดับเสียงของแอป” ก็ต่อเมื่อเปิดผมใหม่ ปรากฏว่า macOS ไม่เคยพูดถึงเรื่องแบบนี้เลย ตอนนี้ผมถามเก่งขึ้นแล้ว"
+      },
+      {
+       "title": "แบตเตอรี่ในแถบเมนู",
+       "text": "ซ้าย ขวา และเคส ตอนนี้อยู่ในแผงด้วย ใต้ชื่อพอดี และเคสที่ปิดแล้วก็ไม่หายไปอีก เคสที่เหลือ 2% ไม่ใช่เรื่องเซอร์ไพรส์อีกต่อไป ชอบเซอร์ไพรส์หรือ มีสวิตช์ให้"
+      }
+     ]
+    },
+    "id": {
+     "intro": "Dulu saya pergi begitu mendadak sampai seluruh ruangan mendengar akhir lagu Anda. Saya sudah belajar sopan santun.",
+     "points": [
+      {
+       "title": "Musiknya tetap bersama Anda.",
+       "text": "Tutup saya di tengah lagu, dan lagunya berlanjut di headphone Anda: macOS mengambil alih. Dulu lagunya melompat ke speaker, dan semua orang jadi tahu apa yang sebenarnya Anda dengarkan. Dengan satu pasang, macOS bisa sendiri. Untuk dua pasang, ia masih butuh saya."
+      },
+      {
+       "title": "Siapa yang berbunyi, ada di daftar.",
+       "text": "App yang mulai berbunyi kadang baru muncul di “Volume app” setelah saya dibuka lagi. Ternyata macOS memang tidak pernah menyebut hal semacam itu. Sekarang saya bertanya dengan lebih baik."
+      },
+      {
+       "title": "Baterai di bar menu.",
+       "text": "Kiri, kanan, dan casing kini juga ada di panel, tepat di bawah namanya. Dan casing yang tertutup tidak lagi menghilang. Casing dengan sisa 2% bukan kejutan lagi. Suka kejutan? Ada sakelarnya."
+      }
+     ]
+    },
+    "ms": {
+     "intro": "Dahulu saya pergi begitu mengejut sehingga seluruh bilik mendengar penghujung lagu anda. Saya sudah belajar bersopan.",
+     "points": [
+      {
+       "title": "Muziknya kekal bersama anda.",
+       "text": "Tutup saya di tengah lagu, dan lagu itu terus dimainkan dalam fon kepala anda: macOS mengambil alih. Dahulu ia melompat ke pembesar suara, dan semua orang tahu apa yang sebenarnya anda dengar. Dengan satu pasang, macOS boleh uruskan sendiri. Untuk dua pasang, ia masih memerlukan saya."
+      },
+      {
+       "title": "Siapa yang berbunyi, ada dalam senarai.",
+       "text": "App yang mula berbunyi kadangkala hanya muncul dalam “Kelantangan app” selepas saya dibuka semula. Rupa-rupanya macOS memang tidak pernah menyebut hal seperti itu. Kini saya bertanya dengan lebih baik."
+      },
+      {
+       "title": "Bateri dalam bar menu.",
+       "text": "Kiri, kanan dan bekas kini turut ada dalam panel, betul-betul di bawah namanya. Dan bekas yang tertutup tidak lagi hilang. Bekas dengan baki 2% bukan kejutan lagi. Suka kejutan? Ada suis untuknya."
+      }
+     ]
+    },
+    "hi": {
+     "intro": "पहले मैं इतना अचानक चला जाता था कि आपके गाने का अंत पूरा कमरा सुनता था। मैंने अपने तौर-तरीके सुधारे हैं।",
+     "points": [
+      {
+       "title": "संगीत आपके साथ रहता है।",
+       "text": "गाने के बीच में मुझे बंद करें, और वह आपके हेडफ़ोन में चलता रहेगा: macOS सँभाल लेता है। पहले वह स्पीकर पर कूद जाता था, और सबको पता चल जाता था कि आप असल में क्या सुनते हैं। एक जोड़ी macOS अकेले सँभाल लेता है। दो के लिए उसे अब भी मेरी ज़रूरत है।"
+      },
+      {
+       "title": "जो बजे, वह सूची में।",
+       "text": "कभी-कभी बजना शुरू करने वाला ऐप “ऐप्स का वॉल्यूम” में तभी दिखता था जब मुझे दोबारा खोला जाए। पता चला कि macOS ऐसी बातों का ज़िक्र ही नहीं करता। अब मैं बेहतर सवाल पूछता हूँ।"
+      },
+      {
+       "title": "मेनू बार में बैटरी।",
+       "text": "बायाँ, दायाँ और केस अब पैनल में भी हैं, ठीक नाम के नीचे। और बंद केस अब ग़ायब नहीं होता। 2% वाला केस अब सरप्राइज़ नहीं है। सरप्राइज़ पसंद हैं? उसके लिए एक स्विच है।"
+      }
+     ]
+    },
+    "ar": {
+     "intro": "كنت أغادر فجأة لدرجة أن الغرفة كلها كانت تسمع نهاية أغنيتك. لقد عملت على آدابي.",
+     "points": [
+      {
+       "title": "الموسيقى تبقى معك.",
+       "text": "أغلقني في منتصف الأغنية فتستمر في سماعاتك: يتولى macOS الأمر. كانت من قبل تقفز إلى مكبرات الصوت فيعرف الجميع ما تسمعه حقًا. مع زوج واحد يتدبر macOS أمره وحده. أما مع زوجين فما زال بحاجة إليّ."
+      },
+      {
+       "title": "من يشغّل صوتًا يظهر في القائمة.",
+       "text": "كان التطبيق الذي يبدأ بالتشغيل لا يظهر أحيانًا في «مستوى صوت التطبيقات» إلا بعد فتحي من جديد. اتضح أن macOS ببساطة لا يذكر مثل هذه الأمور. الآن أطرح أسئلة أفضل."
+      },
+      {
+       "title": "البطارية في شريط القائمة.",
+       "text": "اليسرى واليمنى والعلبة صارت الآن في اللوحة أيضًا، تحت الاسم مباشرة. ولم تعد العلبة المغلقة تختفي. علبة عند 2% لم تعد مفاجأة. تحب المفاجآت؟ هناك مفتاح لذلك."
+      }
+     ]
+    },
+    "he": {
+     "intro": "פעם הייתי הולך כל כך בפתאומיות שכל החדר שמע את סוף השיר שלך. עבדתי על הנימוסים שלי.",
+     "points": [
+      {
+       "title": "המוזיקה נשארת איתך.",
+       "text": "סוגרים אותי באמצע שיר, והוא ממשיך באוזניות שלך: macOS לוקח פיקוד. פעם הוא קפץ לרמקולים, וכולם גילו למה מקשיבים כאן באמת. עם זוג אחד macOS מסתדר לבד. בשביל שניים הוא עדיין צריך אותי."
+      },
+      {
+       "title": "מי שמנגן נמצא ברשימה.",
+       "text": "יישום שהתחיל לנגן הופיע לפעמים תחת ״עוצמת הקול של היישומים״ רק אחרי שפתחו אותי מחדש. התברר ש-macOS פשוט לא מזכיר דברים כאלה. עכשיו אני שואל שאלות טובות יותר."
+      },
+      {
+       "title": "הסוללה בשורת התפריטים.",
+       "text": "שמאל, ימין והנרתיק נמצאים עכשיו גם בפאנל, ממש מתחת לשם. ונרתיק סגור כבר לא נעלם. נרתיק עם 2% הוא כבר לא הפתעה. אוהבים הפתעות? יש לזה מתג."
+      }
+     ]
+    }
+   }
+  },
+  {
    "version": "3.3",
    "stories": {
     "en": {

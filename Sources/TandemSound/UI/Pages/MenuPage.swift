@@ -62,6 +62,8 @@ private struct MenuBuilder: View {
                 Rows {
                     Segments(label: PanelBlock.people.title, choices: [(PanelLayout.PeopleStyle.slim, L("Volume")), (.usual, L("Standard")), (.full, L("Everything"))], selection: $settings.panel.people).padding(.vertical, 12)
                     Divide()
+                    ToggleRow(L("Battery"), L("Left, right and the case"), isOn: $settings.panel.showsBattery)
+                    Divide()
                     ToggleRow(L("Who else can join"), isOn: $settings.panel.showsAbsent)
                 }
             }

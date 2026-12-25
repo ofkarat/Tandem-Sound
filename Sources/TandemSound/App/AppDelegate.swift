@@ -245,8 +245,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return false
     }
 
-    /// The volume of the headphones and the outputs of the Mac are put back first.
-    func applicationWillTerminate(_ notification: Notification) { model.shutdown() }
+    /// The sound goes back to macOS first. That may take a moment, and nobody has to watch it.
+    func applicationWillTerminate(_ notification: Notification) {
+        window?.orderOut(nil)
+        panel.close()
+        model.shutdown()
+    }
 
     // MARK: Updates
 
