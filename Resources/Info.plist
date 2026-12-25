@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Tandem Sound</string>
+	<key>CFBundleExecutable</key>
+	<string>Tandem Sound</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.ofkarat.tandemsound</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>uk</string>
+		<string>ru</string>
+		<string>de</string>
+		<string>fr</string>
+		<string>es</string>
+		<string>es-419</string>
+		<string>it</string>
+		<string>pt-BR</string>
+		<string>pt-PT</string>
+		<string>nl</string>
+		<string>pl</string>
+		<string>cs</string>
+		<string>sk</string>
+		<string>sl</string>
+		<string>hr</string>
+		<string>hu</string>
+		<string>ro</string>
+		<string>bg</string>
+		<string>el</string>
+		<string>tr</string>
+		<string>sv</string>
+		<string>da</string>
+		<string>nb</string>
+		<string>fi</string>
+		<string>et</string>
+		<string>lv</string>
+		<string>lt</string>
+		<string>ca</string>
+		<string>ja</string>
+		<string>ko</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
+		<string>vi</string>
+		<string>th</string>
+		<string>id</string>
+		<string>ms</string>
+		<string>hi</string>
+		<string>ar</string>
+		<string>he</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Tandem Sound</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>__VERSION__</string>
+	<key>CFBundleVersion</key>
+	<string>__BUILD__</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.music</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.2</string>
+	<key>LSMultipleInstancesProhibited</key>
+	<true/>
+	<key>NSAudioCaptureUsageDescription</key>
+	<string>Tandem Sound passes the sound of your apps on to the headphones and speakers you choose. Nothing is recorded.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Tandem Sound uses Bluetooth to connect and disconnect your headphones and speakers.</string>
+	<key>NSDockTilePlugIn</key>
+	<string>DockTile.docktileplugin</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Karat. All rights reserved.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSSupportsAutomaticGraphicsSwitching</key>
+	<true/>
+</dict>
+</plist>

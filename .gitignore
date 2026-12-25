@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+
+# Signing keys never go into git: they live outside the repository, in ../Signing.
+Signing/
+*.keychain-db
+*.p12
+*.key
+*.pem

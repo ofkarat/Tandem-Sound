@@ -1,0 +1,4 @@
+module TandemDSP {
+    header "TandemDSP.h"
+    export *
+}

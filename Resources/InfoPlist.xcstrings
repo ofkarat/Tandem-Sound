@@ -1,0 +1,496 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSAudioCaptureUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينقل Tandem Sound صوت تطبيقاتك إلى السماعات ومكبرات الصوت التي تختارها. لا يُسجَّل أي شيء."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound предава звука на приложенията ти към избраните слушалки и колони. Нищо не се записва."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound passa el so de les teves apps als auriculars i altaveus que triïs. No es grava res."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound předává zvuk tvých aplikací do sluchátek a reproduktorů, které vybereš. Nic se nenahrává."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound sender lyden fra dine apps til de hovedtelefoner og højttalere, du vælger. Intet optages."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound leitet den Ton deiner Apps an die Kopfhörer und Lautsprecher weiter, die du auswählst. Nichts wird aufgenommen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Tandem Sound μεταφέρει τον ήχο των εφαρμογών σου στα ακουστικά και τα ηχεία που διαλέγεις. Δεν ηχογραφείται τίποτα."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound passes the sound of your apps on to the headphones and speakers you choose. Nothing is recorded."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound pasa el sonido de tus apps a los auriculares y altavoces que elijas. No se graba nada."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound pasa el sonido de tus apps a los audífonos y bocinas que elijas. No se graba nada."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound edastab sinu rakenduste heli valitud kõrvaklappidesse ja kõlaritesse. Midagi ei salvestata."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound välittää appiesi äänen valitsemiisi kuulokkeisiin ja kaiuttimiin. Mitään ei tallenneta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound transmet le son de tes apps aux écouteurs et aux enceintes que tu choisis. Rien n’est enregistré."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום Tandem Sound מעביר את הצליל של היישומים שלך לאוזניות ולרמקולים שבחרת. שום דבר לא מוקלט."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound आपके ऐप्स की आवाज़ आपके चुने हुए हेडफ़ोन और स्पीकर तक पहुँचाता है। कुछ भी रिकॉर्ड नहीं होता।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound prosljeđuje zvuk tvojih aplikacija u slušalice i zvučnike koje odabereš. Ništa se ne snima."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Tandem Sound az appjaid hangját az általad választott fejhallgatókra és hangszórókra továbbítja. Semmit sem rögzít."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound meneruskan suara app Anda ke headphone dan speaker pilihan Anda. Tidak ada yang direkam."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound passa l’audio delle tue app alle cuffie e agli altoparlanti che scegli. Non viene registrato nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Soundは、アプリの音を、選んだヘッドフォンとスピーカーに届けます。録音は一切しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound는 앱의 소리를 선택한 헤드폰과 스피커로 전달합니다. 아무것도 녹음하지 않습니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Tandem Sound“ perduoda tavo programų garsą į pasirinktas ausines ir garsiakalbius. Niekas neįrašoma."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound pārraida tavu lietotņu skaņu uz izvēlētajām austiņām un skaļruņiem. Nekas netiek ierakstīts."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound menyampaikan bunyi app anda kepada fon kepala dan pembesar suara pilihan anda. Tiada apa-apa dirakam."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound sender lyden fra appene dine til hodetelefonene og høyttalerne du velger. Ingenting tas opp."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound geeft het geluid van je apps door aan de koptelefoons en luidsprekers die jij kiest. Er wordt niets opgenomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound przekazuje dźwięk twoich aplikacji do wybranych słuchawek i głośników. Nic nie jest nagrywane."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tandem Sound repassa o som dos seus apps para os fones e as caixas que você escolher. Nada é gravado."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tandem Sound passa o som das tuas apps para os auscultadores e as colunas que escolheres. Nada é gravado."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound transmite sunetul aplicațiilor tale către căștile și boxele pe care le alegi. Nu se înregistrează nimic."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound передаёт звук программ в выбранные наушники и колонки. Ничего не записывается."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound odovzdáva zvuk tvojich aplikácií do slúchadiel a reproduktorov, ktoré vyberieš. Nič sa nenahráva."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound posreduje zvok tvojih aplikacij v slušalke in zvočnike, ki jih izbereš. Nič se ne snema."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound skickar ljudet från dina appar till de hörlurar och högtalare du väljer. Inget spelas in."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound ส่งเสียงของแอปไปยังหูฟังและลำโพงที่คุณเลือก ไม่มีการบันทึกใดๆ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound, uygulamalarının sesini seçtiğin kulaklıklara ve hoparlörlere iletir. Hiçbir şey kaydedilmez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound передає звук програм у вибрані навушники й колонки. Нічого не записується."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound chuyển âm thanh của các ứng dụng tới tai nghe và loa bạn chọn. Không ghi lại gì."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound会把App的声音传到你选择的耳机和扬声器。不录制任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound會把App的聲音傳到你選擇的耳機和揚聲器。不錄製任何內容。"
+          }
+        }
+      }
+    },
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يستخدم Tandem Sound تقنية Bluetooth لتوصيل سماعاتك ومكبرات الصوت وقطع اتصالها."
+          }
+        },
+        "bg": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound използва Bluetooth, за да свързва и прекъсва слушалките и колоните ти."
+          }
+        },
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound fa servir el Bluetooth per connectar i desconnectar els teus auriculars i altaveus."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound používá Bluetooth k připojování a odpojování tvých sluchátek a reproduktorů."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound bruger Bluetooth til at forbinde og afbryde dine hovedtelefoner og højttalere."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound verbindet und trennt deine Kopfhörer und Lautsprecher über Bluetooth."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το Tandem Sound χρησιμοποιεί Bluetooth για να συνδέει και να αποσυνδέει τα ακουστικά και τα ηχεία σου."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound uses Bluetooth to connect and disconnect your headphones and speakers."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Bluetooth se usa para conectar y desconectar los auriculares y altavoces."
+          }
+        },
+        "es-419": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El Bluetooth se usa para conectar y desconectar los audífonos y bocinas."
+          }
+        },
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound kasutab Bluetoothi, et ühendada ja lahti ühendada sinu kõrvaklappe ja kõlareid."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound yhdistää kuulokkeesi ja kaiuttimesi ja katkaisee yhteyden Bluetoothilla."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound utilise le Bluetooth pour connecter et déconnecter tes écouteurs et tes enceintes."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היישום Tandem Sound משתמש ב-Bluetooth כדי לחבר ולנתק את האוזניות והרמקולים שלך."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound आपके हेडफ़ोन और स्पीकर को कनेक्ट और डिस्कनेक्ट करने के लिए Bluetooth का उपयोग करता है।"
+          }
+        },
+        "hr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound koristi Bluetooth za povezivanje i odspajanje tvojih slušalica i zvučnika."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Tandem Sound Bluetooth-kapcsolaton csatlakoztatja és választja le a fejhallgatóidat és hangszóróidat."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound menggunakan Bluetooth untuk menghubungkan dan memutuskan headphone dan speaker Anda."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound usa il Bluetooth per collegare e scollegare le tue cuffie e i tuoi altoparlanti."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Soundは、ヘッドフォンとスピーカーの接続と接続解除にBluetoothを使います。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound는 헤드폰과 스피커를 연결하고 연결 해제하는 데 Bluetooth를 사용합니다."
+          }
+        },
+        "lt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Tandem Sound“ naudoja „Bluetooth“ tavo ausinėms ir garsiakalbiams prijungti ir atjungti."
+          }
+        },
+        "lv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound izmanto Bluetooth, lai savienotu un atvienotu tavas austiņas un skaļruņus."
+          }
+        },
+        "ms": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound menggunakan Bluetooth untuk menyambung dan memutuskan fon kepala dan pembesar suara anda."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound bruker Bluetooth til å koble hodetelefonene og høyttalerne dine til og fra."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound gebruikt Bluetooth om je koptelefoons en luidsprekers te verbinden en los te koppelen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound używa Bluetootha, żeby łączyć i rozłączać twoje słuchawki i głośniki."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tandem Sound usa o Bluetooth para conectar e desconectar seus fones e caixas de som."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Tandem Sound usa o Bluetooth para ligar e desligar os teus auscultadores e colunas."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound folosește Bluetooth ca să conecteze și să deconecteze căștile și boxele tale."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth используется, чтобы подключать и отключать наушники и колонки."
+          }
+        },
+        "sk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound používa Bluetooth na pripájanie a odpájanie tvojich slúchadiel a reproduktorov."
+          }
+        },
+        "sl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound uporablja Bluetooth za povezovanje in prekinjanje povezave s tvojimi slušalkami in zvočniki."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound använder Bluetooth för att ansluta och koppla från dina hörlurar och högtalare."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound ใช้บลูทูธเพื่อเชื่อมต่อและเลิกเชื่อมต่อหูฟังและลำโพงของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound, kulaklıklarını ve hoparlörlerini bağlamak ve ayırmak için Bluetooth kullanır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bluetooth використовується, щоб під’єднувати й від’єднувати навушники та колонки."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound dùng Bluetooth để kết nối và ngắt kết nối tai nghe và loa của bạn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound使用蓝牙连接和断开你的耳机和扬声器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tandem Sound使用藍牙來連接你的耳機和揚聲器，以及中斷連線。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

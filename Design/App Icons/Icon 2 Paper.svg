@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E8F9"/></linearGradient>
+<radialGradient id="halo" cx="512" cy="520" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C8CFF" stop-opacity="0.16"/><stop offset="1" stop-color="#7C8CFF" stop-opacity="0"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14162E" stop-opacity=".06"/><stop offset="1" stop-color="#14162E" stop-opacity=".16"/></linearGradient>
+<linearGradient id="g1" x1="214" y1="0" x2="810" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22C3EE"/><stop offset="0.5" stop-color="#2F8BFF"/><stop offset="1" stop-color="#3D55F0"/></linearGradient>
+<linearGradient id="g2" x1="214" y1="0" x2="810" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A4DF2"/><stop offset="0.5" stop-color="#D23FDB"/><stop offset="1" stop-color="#FF4F9C"/></linearGradient>
+<filter id="glow" x="-30%" y="-60%" width="160%" height="220%"><feGaussianBlur stdDeviation="22"/></filter>
+<filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+<clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+<clipPath id="c1"><circle cx="412.7" cy="512" r="70"/></clipPath><clipPath id="c2"><circle cx="611.3" cy="512" r="70"/></clipPath>
+<path id="w1" d="M214.0 512.0C218.1 511.0 230.6 510.0 238.8 505.9C247.1 501.8 255.4 494.8 263.7 487.3C271.9 479.9 280.2 469.8 288.5 461.5C296.8 453.2 305.1 443.6 313.3 437.6C321.6 431.7 329.9 426.5 338.2 425.9C346.4 425.2 354.7 427.4 363.0 433.7C371.3 440.0 379.6 450.6 387.8 463.6C396.1 476.7 404.4 494.3 412.7 512.0C420.9 529.7 429.2 551.0 437.5 569.6C445.8 588.3 454.1 608.6 462.3 624.1C470.6 639.7 478.9 654.1 487.2 662.9C495.4 671.8 503.7 677.0 512.0 677.0C520.3 677.0 528.6 671.8 536.8 662.9C545.1 654.1 553.4 639.7 561.7 624.1C569.9 608.6 578.2 588.3 586.5 569.6C594.8 551.0 603.1 529.7 611.3 512.0C619.6 494.3 627.9 476.7 636.2 463.6C644.4 450.6 652.7 440.0 661.0 433.7C669.3 427.4 677.6 425.2 685.8 425.9C694.1 426.5 702.4 431.7 710.7 437.6C718.9 443.6 727.2 453.2 735.5 461.5C743.8 469.8 752.1 479.9 760.3 487.3C768.6 494.8 776.9 501.8 785.2 505.9C793.4 510.0 805.9 511.0 810.0 512.0"/>
+<path id="w2" d="M214.0 512.0C218.1 513.0 230.6 514.0 238.8 518.1C247.1 522.2 255.4 529.2 263.7 536.7C271.9 544.1 280.2 554.2 288.5 562.5C296.8 570.8 305.1 580.4 313.3 586.4C321.6 592.3 329.9 597.5 338.2 598.1C346.4 598.8 354.7 596.6 363.0 590.3C371.3 584.0 379.6 573.4 387.8 560.4C396.1 547.3 404.4 529.7 412.7 512.0C420.9 494.3 429.2 473.0 437.5 454.4C445.8 435.7 454.1 415.4 462.3 399.9C470.6 384.3 478.9 369.9 487.2 361.1C495.4 352.2 503.7 347.0 512.0 347.0C520.3 347.0 528.6 352.2 536.8 361.1C545.1 369.9 553.4 384.3 561.7 399.9C569.9 415.4 578.2 435.7 586.5 454.4C594.8 473.0 603.1 494.3 611.3 512.0C619.6 529.7 627.9 547.3 636.2 560.4C644.4 573.4 652.7 584.0 661.0 590.3C669.3 596.6 677.6 598.8 685.8 598.1C694.1 597.5 702.4 592.3 710.7 586.4C718.9 580.4 727.2 570.8 735.5 562.5C743.8 554.2 752.1 544.1 760.3 536.7C768.6 529.2 776.9 522.2 785.2 518.1C793.4 514.0 805.9 513.0 810.0 512.0"/>
+<mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><use xlink:href="#w1" fill="none" stroke="#000" stroke-width="74" stroke-linecap="round" clip-path="url(#c1)"/></mask>
+<mask id="m1" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/><use xlink:href="#w2" fill="none" stroke="#000" stroke-width="74" stroke-linecap="round" clip-path="url(#c2)"/></mask>
+</defs>
+<rect x="100" y="112" width="824" height="824" rx="185" fill="#000" opacity=".45" filter="url(#shadow)"/>
+<g clip-path="url(#sq)">
+<rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+<rect x="100" y="100" width="824" height="824" fill="url(#halo)"/>
+<g fill="none" stroke-linecap="round" filter="url(#glow)" opacity=".22">
+<use xlink:href="#w1" stroke="url(#g1)" stroke-width="54"/>
+<use xlink:href="#w2" stroke="url(#g2)" stroke-width="54"/>
+</g>
+<g fill="none" stroke-linecap="round" stroke-width="44">
+<use xlink:href="#w2" stroke="url(#g2)" mask="url(#m2)"/>
+<use xlink:href="#w1" stroke="url(#g1)" mask="url(#m1)"/>
+</g>
+<g filter="url(#glow)" opacity=".0"><circle cx="214" cy="512" r="30" fill="#BFF8FF"/><circle cx="810" cy="512" r="30" fill="#FFC2E6"/></g>
+<circle cx="214" cy="512" r="25" fill="#1B1E45"/><circle cx="810" cy="512" r="25" fill="#1B1E45"/>
+</g>
+<rect x="101.5" y="101.5" width="821" height="821" rx="184" fill="none" stroke="url(#rim)" stroke-width="3"/>
+</svg>
